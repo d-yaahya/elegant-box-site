@@ -189,7 +189,8 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
  .hero p{font-size:16px}
  .beat{top:92px;transform:none;inset-inline-end:20px}.beat.on{transform:none}
  nav .call{display:none}
- .pc.open{transform:translateY(50%) scale(.6)}
+ .pc.open{transform:none}
+ #promise{overflow:visible;position:relative;z-index:5}.scene{position:relative;z-index:2}
  .cover{transform-origin:center top}.pc.open .cover{transform:rotateX(178deg)}.cover .b{transform:rotateX(180deg)}
  @keyframes nudge{0%,80%,100%{transform:none}86%{transform:rotateX(-10deg)}92%{transform:rotateX(-4deg)}}
 }
@@ -490,8 +491,9 @@ document.getElementById('moreBtn').onclick=()=>{shown+=STEP;draw()};
  addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const y=scrollY,m=document.documentElement.scrollHeight-innerHeight;tb.classList.toggle('on',y>innerHeight*.6);rp.style.strokeDashoffset=157.1*(1-y/m);sp.style.transform=`rotate(${y*.4}deg)`})},{passive:true});
  tb.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
 const pc=document.getElementById('pc');
-// يفتح بالضغط فقط، ويتقفل إذا نزل الزائر وتجاوز الكرت
-new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting&&en.boundingClientRect.top<0)pc.classList.remove('open')}),{threshold:0}).observe(pc);
+// يفتح بالضغط فقط، ويتقفل أول ما ينزل الزائر
+let pcY=0;new MutationObserver(()=>{if(pc.classList.contains('open'))pcY=scrollY}).observe(pc,{attributes:true,attributeFilter:['class']});
+addEventListener('scroll',()=>{if(pc.classList.contains('open')){if(scrollY<pcY)pcY=scrollY;else if(scrollY-pcY>60)pc.classList.remove('open')}},{passive:true});
 const tog=()=>pc.classList.toggle('open');pc.onclick=tog;pc.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();tog()}};
 
 // تحميل المنتجات والإعدادات من لوحة التحكم (والقائمة الثابتة احتياط)
