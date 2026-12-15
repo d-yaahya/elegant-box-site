@@ -1,8 +1,14 @@
 {
   "name": "elegant-box-site",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./",
-    "not_found_handling": "single-page-application"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [{ "binding": "DB", "database_name": "elbox-db", "database_id": "34ff9d57-8e35-4e5b-acd2-5b6f6d677aa4" }],
+  "kv_namespaces": [{ "binding": "MEDIA", "id": "f785c63b7ae5477ebe9e4db14cbd65dc" }],
+  "observability": { "enabled": true }
 }

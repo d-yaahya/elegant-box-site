@@ -1,0 +1,10 @@
+{
+  "name": "elegant-box-admin",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
+  "vars": { "ACCESS_TEAM": "elbox-admin.cloudflareaccess.com", "SITE_URL": "https://elegant-box-site.d-yaahya.workers.dev" },
+  "d1_databases": [{ "binding": "DB", "database_name": "elbox-db", "database_id": "34ff9d57-8e35-4e5b-acd2-5b6f6d677aa4" }],
+  "kv_namespaces": [{ "binding": "MEDIA", "id": "f785c63b7ae5477ebe9e4db14cbd65dc" }],
+  "observability": { "enabled": true }
+}

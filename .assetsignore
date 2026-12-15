@@ -2,3 +2,9 @@
 .assetsignore
 wrangler.jsonc
 README.md
+src
+admin
+schema.sql
+node_modules
+.gitignore
+.wrangler
