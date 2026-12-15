@@ -83,7 +83,7 @@ canvas.three{position:absolute;inset:0;width:100%;height:100%;display:block}
 #promise .lead{color:#5b544a;margin:0 0 20px}
 .scene{perspective:1600px;display:grid;place-items:center;padding:20px 0}
 .pc{position:relative;width:min(100%,420px);aspect-ratio:3/4;transform-style:preserve-3d;transform:rotateX(8deg) rotateZ(-2deg);transition:transform 1.2s cubic-bezier(.2,.8,.2,1);cursor:pointer}
-.pc.open{transform:rotateX(0) rotateZ(0) translateX(22%)}
+.pc.open{transform:translateX(40%) scale(.74)}
 .inside,.cover{position:absolute;inset:0;border-radius:18px}
 .inside{background:#fffdf8;box-shadow:0 30px 60px #3b2a1430;padding:34px 30px;display:flex;flex-direction:column;justify-content:center;gap:12px;background-image:radial-gradient(#c9a45c22 1px,transparent 1px);background-size:14px 14px}
 .inside>*{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
@@ -103,7 +103,19 @@ canvas.three{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cover .f b{font:700 clamp(28px,4vw,40px) "Aref Ruqaa",serif;display:block}
 .cover .f span{font-size:14px;color:#e9d5b0;opacity:.85}
 .seal{width:74px;height:74px;border-radius:50%;margin:0 auto 14px;background:radial-gradient(circle at 35% 35%,#f0d49a,#b88a3a 60%,#8a6427);display:grid;place-items:center;color:#4c1019;font:700 30px "Reem Kufi";box-shadow:0 6px 14px #0005}
-.cover .b{background:#efe6d6;transform:rotateY(180deg)}
+.cover .b{transform:rotateY(180deg);overflow:hidden;display:grid;place-items:center;color:#e2c387;
+ background:radial-gradient(120% 90% at 30% 20%,#ffffff14,transparent 60%),repeating-linear-gradient(45deg,#00000026 0 2px,transparent 2px 4px),repeating-linear-gradient(-45deg,#ffffff0a 0 2px,transparent 2px 4px),linear-gradient(160deg,#5a1420,#2e0a11);
+ box-shadow:inset 0 0 40px #000a}
+.cover .b::before{content:"";position:absolute;inset:14px;border-radius:12px;border:2px dashed #c9a45ccc;box-shadow:0 0 0 5px #2e0a1100,inset 0 0 0 5px #00000000}
+.cover .b::after{content:"";position:absolute;inset:22px;border-radius:9px;border:1px dashed #c9a45c66}
+.emb{position:relative;text-align:center;display:grid;gap:10px;justify-items:center}
+.emb b{font:700 clamp(40px,6vw,58px)/1.1 "Aref Ruqaa",serif;color:#e2c387;text-shadow:0 1px 0 #f6e3b4,0 2px 0 #8a6427,0 3px 6px #000c;letter-spacing:.5px}
+.emb i{display:block;width:120px;height:14px;background:radial-gradient(circle,#c9a45c 2px,transparent 2.5px) 0 50%/14px 14px repeat-x}
+.emb small{font-size:13px;color:#e9d5b0cc}
+.pc:not(.open){animation:nudge 3.2s ease-in-out infinite}
+@keyframes nudge{0%,80%,100%{transform:rotateX(8deg) rotateZ(-2deg)}86%{transform:rotateX(8deg) rotateZ(-2deg) rotateY(-10deg)}92%{transform:rotateX(8deg) rotateZ(-2deg) rotateY(-4deg)}}
+.pc:not(.open) .seal{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 6px 14px #0005,0 0 0 0 #e2c38766}50%{box-shadow:0 6px 14px #0005,0 0 0 12px #e2c38700}}
 #how{background:var(--wine);padding:90px 0}
 #how h2{font-size:clamp(32px,4.5vw,50px);margin-bottom:36px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;counter-reset:s}
@@ -177,8 +189,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
  .hero p{font-size:16px}
  .beat{top:92px;transform:none;inset-inline-end:20px}.beat.on{transform:none}
  nav .call{display:none}
- .pc.open{transform:none}
- .cover{transform-origin:center top}.pc.open .cover{transform:rotateX(165deg)}
+ .pc.open{transform:translateY(50%) scale(.6)}
+ .cover{transform-origin:center top}.pc.open .cover{transform:rotateX(178deg)}.cover .b{transform:rotateX(180deg)}
+ @keyframes nudge{0%,80%,100%{transform:none}86%{transform:rotateX(-10deg)}92%{transform:rotateX(-4deg)}}
 }
 
 #cupTag{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 16px;border-radius:999px;background:#ffffff10;backdrop-filter:blur(8px);font-size:14px;opacity:0;transition:opacity .4s;white-space:nowrap}
@@ -317,7 +330,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
      </ul>
      <div class="sign">فريق العلبة الأنيقة</div>
     </div>
-    <div class="cover"><div class="f"><div><div class="seal">ع</div><b>وعدٌ منّا</b><span>اضغط لفتح الكرت</span></div></div><div class="b"></div></div>
+    <div class="cover"><div class="f"><div><div class="seal">ع</div><b>وعدٌ منّا</b><span>اضغط لفتح الكرت</span></div></div><div class="b"><div class="emb"><i></i><b>وعدنا لك</b><i></i><small>بخيوط من الثقة</small></div></div></div>
    </div>
   </div>
  </div>
@@ -477,7 +490,8 @@ document.getElementById('moreBtn').onclick=()=>{shown+=STEP;draw()};
  addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const y=scrollY,m=document.documentElement.scrollHeight-innerHeight;tb.classList.toggle('on',y>innerHeight*.6);rp.style.strokeDashoffset=157.1*(1-y/m);sp.style.transform=`rotate(${y*.4}deg)`})},{passive:true});
  tb.onclick=()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'})}
 const pc=document.getElementById('pc');
-const pio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){setTimeout(()=>pc.classList.add('open'),300);pio.disconnect()}}),{threshold:.5});pio.observe(pc);
+// يفتح بالضغط فقط، ويتقفل إذا نزل الزائر وتجاوز الكرت
+new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting&&en.boundingClientRect.top<0)pc.classList.remove('open')}),{threshold:0}).observe(pc);
 const tog=()=>pc.classList.toggle('open');pc.onclick=tog;pc.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();tog()}};
 
 // تحميل المنتجات والإعدادات من لوحة التحكم (والقائمة الثابتة احتياط)
