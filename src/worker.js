@@ -24,6 +24,7 @@ async function notify(env,lead,id,settings){
  <h2 style="color:#7a1e2c;margin:0 0 10px">طلب تسعيرة جديد #${id}</h2>
  <p><b>الاسم:</b> ${escH(lead.name)}<br><b>الجوال:</b> <a href="tel:${escH(lead.phone)}">${escH(lead.phone)}</a> · <a href="https://wa.me/${wa}">واتساب</a></p>
  <p><b>المنتجات:</b></p><ul>${rows}</ul>${lead.notes?`<p><b>ملاحظات:</b> ${escH(lead.notes)}</p>`:''}
+ ${lead.specs&&lead.specs.length?`<p><b>مواصفات التصميم:</b><br>${lead.specs.map(escH).join('<br>')}</p>`:''}${lead.shot?`<p><img src="${escH(lead.shot)}" alt="التصميم" style="max-width:100%;border-radius:12px"></p>`:''}
  <p style="color:#777;font-size:13px">المصدر: ${escH(lead.source||'النموذج')}</p></div>`;
  const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{authorization:`Bearer ${env.RESEND_KEY}`,'content-type':'application/json'},
   body:JSON.stringify({from:env.MAIL_FROM||'العلبة الأنيقة <onboarding@resend.dev>',to,subject:`طلب تسعيرة جديد من ${lead.name} #${id}`,html})});
@@ -59,6 +60,30 @@ export default{
      .bind(lead.name,lead.phone,lead.notes,JSON.stringify(lead.items),lead.source,req.cf?.country||'').run();
     const id=r.meta.last_row_id;
     ctx.waitUntil(Promise.all([bump(env,'lead'),getSettings(env).then(s=>notify(env,lead,id,s))]).catch(e=>console.log('post-lead',e)));
+    return J({ok:true,id});
+   }
+   if(p==='/api/design'&&req.method==='POST'){
+    if(+(req.headers.get('content-length')||0)>26e6)return J({ok:false,error:'big'},413);
+    const fd=await req.formData().catch(()=>null);if(!fd)return J({ok:false,error:'bad'},400);
+    let b;try{b=JSON.parse(fd.get('data')||'{}')}catch{return J({ok:false,error:'bad'},400)}
+    if(b.website)return J({ok:true,id:0});
+    if(!await verifyTurnstile(env,b.token,req.headers.get('cf-connecting-ip')))return J({ok:false,error:'captcha'},403);
+    const lead={name:clean(b.name,80),phone:clean(b.phone,25),notes:clean(b.notes,1500),source:'استوديو التصميم',
+     items:[{id:'design',name:clean(b.product,60)||'تصميم مخصص',qty:Math.max(1,Math.min(10000000,parseInt(String(b.qty||'').replace(/\D/g,''))||1))}]};
+    if(lead.name.length<2||lead.phone.replace(/\D/g,'').length<9)return J({ok:false,error:'invalid'},400);
+    const specs=(Array.isArray(b.specs)?b.specs:[]).slice(0,12).map(x=>clean(x,160));
+    const tag=Date.now().toString(36)+Math.random().toString(36).slice(2,8),files={};
+    const LIM={shot:4e6,logo:9e6,wrap:16e6};
+    for(const k of ['shot','logo','wrap']){const f=fd.get(k);if(!f||typeof f==='string')continue;
+     if(!/^image\//.test(f.type)||f.size>LIM[k])return J({ok:false,error:'big'},400);
+     const ext=(f.name||'').split('.').pop().toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5)||'jpg';
+     const key=`d/${tag}-${k}.${ext}`;await env.MEDIA.put(key,await f.arrayBuffer(),{metadata:{type:f.type}});files[k]='/api/img/'+key}
+    const design=JSON.stringify({...files,specs});
+    if(!lead.notes&&specs.length)lead.notes='';
+    const r=await env.DB.prepare('INSERT INTO leads(name,phone,notes,items,source,ip_country,design) VALUES(?,?,?,?,?,?,?)')
+     .bind(lead.name,lead.phone,lead.notes,JSON.stringify(lead.items),lead.source,req.cf?.country||'',design).run();
+    const id=r.meta.last_row_id;lead.specs=specs;lead.shot=files.shot?url.origin+files.shot:'';
+    ctx.waitUntil(Promise.all([bump(env,'lead'),getSettings(env).then(s=>notify(env,lead,id,s))]).catch(e=>console.log('post-design',e)));
     return J({ok:true,id});
    }
    if(p==='/api/hit'&&req.method==='POST'){
