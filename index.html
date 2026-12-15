@@ -10,7 +10,7 @@
 <style>
 :root{color-scheme:dark;--ink:#15171d;--ink2:#1d2028;--paper:#f4eee3;--paper2:#ebe2d2;--gold:#c9a45c;--gold2:#e2c387;--wine:#7a1e2c;--txt:#f4eee3;--mute:#b9b2a5}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:72px;overflow-x:clip}
 body{margin:0;background:var(--ink);color:var(--txt);font:17px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;line-height:1.15;margin:0}
 a{color:inherit}
@@ -121,7 +121,7 @@ input,select,textarea{min-height:48px;border-radius:12px;border:1px solid #3a3d4
 .picked{display:flex;flex-wrap:wrap;gap:8px;min-height:24px}
 .picked span{background:#ffffff12;border-radius:999px;padding:4px 12px;font-size:14px}
 .picked em{color:var(--mute);font-style:normal;font-size:14px}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
 .fbtns{display:grid;gap:10px}.fbtns .btn{width:100%}
 .ts{min-height:0}
 .fmsg{font-size:15px;min-height:0}.fmsg.err{color:#ff9b8f}

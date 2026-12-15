@@ -79,7 +79,7 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(3px)}
 dialog form{padding:22px;display:grid;gap:12px}
 dialog h2{font-size:24px}
 .shot{width:100%;border-radius:14px;aspect-ratio:4/3;object-fit:cover;background:#0c0d10}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
 .fmsg{font-size:14px}.fmsg.err{color:#ff9b8f}
 .done{text-align:center;display:none}.done .ok{width:62px;height:62px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-size:32px;margin:0 auto 12px}
 dialog.sent form>*:not(.done){display:none}dialog.sent .done{display:grid;gap:10px}
