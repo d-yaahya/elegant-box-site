@@ -170,6 +170,40 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
  .pc.open{transform:none}
  .cover{transform-origin:center top}.pc.open .cover{transform:rotateX(165deg)}
 }
+
+#cupTag{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 16px;border-radius:999px;background:#ffffff10;backdrop-filter:blur(8px);font-size:14px;opacity:0;transition:opacity .4s;white-space:nowrap}
+#cupTag.on{opacity:1}
+#cupTag b{color:var(--gold2);font-weight:700;min-width:9em;text-align:center}
+#cupTag .dots{display:flex;gap:6px}#cupTag .dots i{width:7px;height:7px;border-radius:50%;background:#ffffff40;transition:background .3s,transform .3s}#cupTag .dots i.on{background:var(--gold);transform:scale(1.3)}
+#try{background:linear-gradient(160deg,#1d2028,#15171d 60%,#24161b);padding:100px 0;overflow:hidden}
+.tgrid{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center}
+#try .kick{color:var(--gold);font-weight:500;margin-bottom:8px}
+#try h2{font-size:clamp(30px,4.2vw,50px);margin-bottom:14px}
+#try p{color:var(--mute);margin:0 0 22px}
+.up{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;border:1.5px dashed var(--gold);border-radius:18px;color:var(--gold2);font-weight:700;cursor:pointer;margin-bottom:18px;transition:background .2s}
+.up:hover,.up.drag{background:#c9a45c1a}.up svg{width:24px;height:24px}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.trow>span{color:var(--mute);font-size:15px}
+.seg{display:inline-flex;background:#ffffff10;border-radius:999px;padding:4px}
+.seg button{border:0;background:none;color:var(--txt);min-height:38px;padding:0 16px;border-radius:999px;cursor:pointer;font-weight:500;font-size:15px}
+.seg button.on{background:var(--gold);color:var(--ink);font-weight:700}
+.sw{display:flex;gap:10px}.sw button{width:34px;height:34px;border-radius:50%;border:2px solid #ffffff30;cursor:pointer;padding:0}
+.sw button.on{border-color:var(--gold);box-shadow:0 0 0 3px #c9a45c55}
+#tSize{width:min(220px,100%);accent-color:var(--gold)}
+.chk{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:15px;margin-bottom:20px;cursor:pointer}.chk input{accent-color:var(--gold);width:18px;height:18px}
+#try .ctas{display:flex;gap:10px;flex-wrap:wrap}
+#try small{display:block;color:#8c867c;margin-top:12px;font-size:13px}
+.tstage{position:relative;aspect-ratio:1/1;border-radius:28px;background:radial-gradient(60% 60% at 50% 45%,#3a2c36,#1b1d24 75%);box-shadow:inset 0 0 0 1px #ffffff12}
+.tstage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.tstage canvas:active{cursor:grabbing}
+.thint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-size:13px;color:#ffffff80;pointer-events:none}
+@media(max-width:860px){.tgrid{grid-template-columns:1fr;gap:24px}.tstage{order:-1;position:sticky;top:70px;z-index:2;width:min(100%,46vh,46svh);margin:auto}#try{padding:70px 0;overflow:visible}}
+@media(max-width:700px){#cupTag{display:none}}
+#reviews{background:var(--paper);color:var(--ink);padding:90px 0}
+#reviews h2{font-size:clamp(30px,4vw,46px);margin-bottom:30px;text-align:center}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.rv{background:#fff;border-radius:22px;padding:24px;box-shadow:0 10px 30px #3b2a1a14}
+.rv .st{color:var(--gold);letter-spacing:2px;margin-bottom:8px}.rv p{margin:0 0 14px}.rv b{display:block}.rv span{color:#7a7266;font-size:14px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -202,6 +236,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
   <div class="beat" data-a=".46" data-b=".7"><i>ألوان مطابقة</i><b>لون هويتك كما هو بالضبط</b><span>نطابق ألوان شعارك قبل الطباعة ونرسل لك عينة للاعتماد.</span></div>
   <div class="beat" data-a=".72" data-b="1.1"><i>كل الأحجام</i><b>كميات تناسب البدايات والفروع</b><span>من أول طلبية لمشروعك الجديد إلى توريد مستمر لكل فروعك.</span></div>
   <div class="hint" id="hint">مرّر للأسفل</div>
+  <div id="cupTag" aria-live="polite"><span>التصميم</span><b id="cupName">بهوية عميل</b><span class="dots"><i class="on"></i><i></i><i></i><i></i></span></div>
  </div>
 </section>
 
@@ -214,6 +249,26 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
   <div class="chips" id="chips" role="toolbar" aria-label="الأقسام"></div>
   <div class="grid" id="grid"></div>
   <div class="more" id="more"><button class="btn gold" id="moreBtn">عرض المزيد</button></div>
+ </div>
+</section>
+
+<section id="try">
+ <div class="wrap tgrid">
+  <div class="tcopy">
+   <div class="kick">جرّب قبل ما تطلب</div>
+   <h2>شوف شعارك على منتجك الآن</h2>
+   <p>ارفع شعارك وشوفه مطبوع على كوب أو علبة بشكل ثلاثي الأبعاد. حرّكه، غيّر اللون ونوع الطباعة، وإذا أعجبك اطلبه مباشرة.</p>
+   <label class="up" id="upL" for="logoIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span id="upT">ارفع شعارك (PNG أو JPG)</span></label>
+   <input type="file" id="logoIn" accept="image/*" hidden>
+   <div class="trow"><span>المنتج</span><div class="seg" id="tKind"><button class="on" data-k="cup">كوب</button><button data-k="box">علبة</button></div></div>
+   <div class="trow"><span>لون المنتج</span><div class="sw" id="tCol"></div></div>
+   <div class="trow"><span>الطباعة</span><div class="seg" id="tInk"><button class="on" data-k="orig">ألوان الشعار</button><button data-k="gold">ذهبي</button><button data-k="white">أبيض</button></div></div>
+   <div class="trow"><span>حجم الشعار</span><input type="range" id="tSize" min=".25" max="1" step=".01" value=".6" aria-label="حجم الشعار"></div>
+   <label class="chk"><input type="checkbox" id="tBg" checked>إزالة الخلفية البيضاء من الشعار</label>
+   <div class="ctas"><a class="btn wa" id="tOrder" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>اطلب بهذا التصميم</a><button class="btn call" id="tSave" type="button">حفظ الصورة</button></div>
+   <small>شعارك يبقى في جهازك ولا يُرفع لأي مكان.</small>
+  </div>
+  <div class="tstage"><canvas id="tryCanvas" aria-label="معاينة ثلاثية الأبعاد لشعارك على المنتج"></canvas><div class="thint">اسحب للتدوير</div></div>
  </div>
 </section>
 
@@ -248,6 +303,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
    </div>
   </div>
  </div>
+</section>
+
+<section id="reviews" hidden>
+ <div class="wrap"><h2>قالوا عن شغلنا</h2><div class="rgrid" id="rgrid"></div></div>
 </section>
 
 <section id="how">
@@ -375,6 +434,9 @@ const pc=document.getElementById('pc');
 const pio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){setTimeout(()=>pc.classList.add('open'),300);pio.disconnect()}}),{threshold:.5});pio.observe(pc);
 const tog=()=>pc.classList.toggle('open');pc.onclick=tog;pc.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();tog()}};
 
+// آراء العملاء: تظهر فقط إذا فيه آراء حقيقية (تُضاف من لوحة التحكم)
+window.renderReviews=list=>{const sec=document.getElementById('reviews'),g=document.getElementById('rgrid');if(!list||!list.length){sec.hidden=true;return}
+ g.replaceChildren(...list.map(r=>{const d=document.createElement('div');d.className='rv';const st=document.createElement('div');st.className='st';st.textContent='★'.repeat(Math.max(1,Math.min(5,r.stars||5)));const p=document.createElement('p');p.textContent=r.text;const b=document.createElement('b');b.textContent=r.name;const sp=document.createElement('span');sp.textContent=r.role||'';d.append(st,p,b,sp);return d}));sec.hidden=false};
 const prog=el=>{const r=el.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))};
 const ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
 const clamp=t=>Math.min(1,Math.max(0,t));
@@ -382,8 +444,8 @@ const lerp=(a,b,t)=>a+(b-a)*t;
 if(window.THREE){
 const loader=new THREE.TextureLoader();
 const tex=u=>{const t=loader.load(u);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t};
-function stage(canvas,fov){
- const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+function stage(canvas,fov,keep){
+ const r=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:!!keep});
  r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=THREE.sRGBEncoding;
  r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
  const s=new THREE.Scene(),c=new THREE.PerspectiveCamera(fov,1,.1,100);
@@ -402,6 +464,32 @@ cup.add(new THREE.Mesh(new THREE.CylinderGeometry(RT*.985,RB*.985,H,96,1,true),n
 const rim=new THREE.Mesh(new THREE.TorusGeometry(RT,.04,16,128),new THREE.MeshStandardMaterial({color:0xf6f3ee,roughness:.45}));rim.rotation.x=Math.PI/2;rim.position.y=H/2;cup.add(rim);
 const bot=new THREE.Mesh(new THREE.CircleGeometry(RB*.985,64),new THREE.MeshStandardMaterial({color:0xe9e4dc}));bot.rotation.x=-Math.PI/2;bot.position.y=-H/2+.12;cup.add(bot);
 A.s.add(cup);
+
+const CW=2048,CH=1079,designs=[{n:'بهوية عميل',rim:0xf6f3ee}],dTex=[tex('tex/cup.jpg')];
+[['كرافت طبيعي','kraft',0xc29a6a],['أسود بطباعة ذهبية','black',0x17171a],['أبيض كلاسيك','white',0xf6f3ee]].forEach(([n,k,rimc])=>{const cv=document.createElement('canvas');cv.width=CW;cv.height=CH;const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;designs.push({n,k,rim:rimc,cv,t});dTex.push(t)});
+function paintCups(){designs.slice(1).forEach(d=>{const g=d.cv.getContext('2d'),k=d.k;let ink;
+ if(k=='kraft'){g.fillStyle='#b88b58';g.fillRect(0,0,CW,CH);for(let i=0;i<14000;i++){g.fillStyle=Math.random()<.5?`rgba(90,55,25,${Math.random()*.12})`:`rgba(255,235,200,${Math.random()*.1})`;g.fillRect(Math.random()*CW,Math.random()*CH,2+Math.random()*10,1)}ink='#2e1f12';
+  g.fillStyle=ink;g.fillRect(0,CH-120,CW,10);g.fillRect(0,110,CW,4)}
+ else if(k=='black'){g.fillStyle='#121215';g.fillRect(0,0,CW,CH);for(let i=0;i<6000;i++){g.fillStyle=`rgba(255,255,255,${Math.random()*.03})`;g.fillRect(Math.random()*CW,Math.random()*CH,2,1)}
+  const gr=g.createLinearGradient(0,0,CW,CH);[0,.25,.5,.75,1].forEach((s,i)=>gr.addColorStop(s,i%2?'#f2d79b':'#a37b34'));ink=gr;g.fillStyle=gr;g.fillRect(0,100,CW,6);g.fillRect(0,CH-130,CW,6);g.fillRect(0,CH-112,CW,2)}
+ else{g.fillStyle='#f7f3ec';g.fillRect(0,0,CW,CH);ink='#7a1e2c';g.save();g.globalAlpha=.07;g.fillStyle=ink;g.font='700 46px "Reem Kufi"';g.textAlign='center';for(let y=60;y<CH;y+=110)for(let x=(y/110%2)*90;x<CW;x+=180)g.fillText('ع',x,y);g.restore();
+  g.fillStyle=ink;g.fillRect(0,CH-150,CW,44)}
+ g.textAlign='center';g.direction='rtl';
+ [.25,.75].forEach(u=>{const x=u*CW;g.fillStyle=ink;g.strokeStyle=ink;g.lineWidth=5;g.beginPath();g.arc(x,330,70,0,7);g.stroke();g.font='700 80px "Reem Kufi"';g.fillText('ع',x,358);
+  g.font='700 132px "Aref Ruqaa"';g.fillText('العلبة الأنيقة',x,560);g.font='500 40px "IBM Plex Sans Arabic"';g.fillText('مطبعة تغليف ومطبوعات',x,640)});
+ d.t.needsUpdate=true})}
+paintCups();
+const cupMat=cup.children[0].material,overM=new THREE.MeshStandardMaterial({map:dTex[1],roughness:.5,envMapIntensity:.6,transparent:true,opacity:0,depthWrite:false});
+const over=new THREE.Mesh(new THREE.CylinderGeometry(RT*1.004,RB*1.004,H,128,1,true),overM);cup.add(over);
+const cupTag=document.getElementById('cupTag'),cupName=document.getElementById('cupName'),cdots=[...cupTag.querySelectorAll('.dots i')];let lastD=-1;
+const sst=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
+const rimC=new THREE.Color(),rimA=new THREE.Color(),rimB=new THREE.Color();
+function cupDesign(p){const k=sst(.26,.34,p)+sst(.51,.59,p)+sst(.76,.84,p),i=Math.min(3,Math.floor(k)),f=k-i,j=Math.min(3,i+1);
+ if(cupMat.map!==dTex[i])cupMat.map=dTex[i];if(overM.map!==dTex[j])overM.map=dTex[j];overM.opacity=i==j?0:f;over.visible=overM.opacity>.002;
+ rimA.setHex(designs[i].rim);rimB.setHex(designs[j].rim);rim.material.color.copy(rimA).lerp(rimB,f);
+ const cur=Math.round(k);if(cur!==lastD){lastD=cur;cupName.textContent=designs[cur].n;cdots.forEach((d,n)=>d.classList.toggle('on',n==cur))}
+ cupTag.classList.toggle('on',p>.12&&p<.98);
+ return f}
 const shadow=new THREE.Mesh(new THREE.CircleGeometry(1.3,48),new THREE.MeshBasicMaterial({color:0,transparent:true,opacity:.35}));shadow.rotation.x=-Math.PI/2;A.s.add(shadow);
 const story=document.getElementById('cupStory'),beats=[...document.querySelectorAll('.beat')],hero=document.querySelector('.hero'),hint=document.getElementById('hint');
 
@@ -460,18 +548,91 @@ function paintTex(){
  c.fillStyle='#8a6a2e';c.font='500 40px "IBM Plex Sans Arabic"';c.fillText('شكرًا لثقتك بالعلبة الأنيقة',512,400);cardT.needsUpdate=true;
 }
 paintTex();
-Promise.all(['700 150px "Aref Ruqaa"','700 52px "Reem Kufi"','500 34px "IBM Plex Sans Arabic"'].map(f=>document.fonts.load(f))).then(paintTex,()=>{});
+Promise.all(['700 150px "Aref Ruqaa"','700 52px "Reem Kufi"','500 34px "IBM Plex Sans Arabic"'].map(f=>document.fonts.load(f))).then(()=>{paintTex();paintCups();paintTry()},()=>{});
+
+// ---- جرّب شعارك
+const TC=document.getElementById('tryCanvas'),Tr=stage(TC,30,true);Tr.c.position.set(0,1.2,8.2);Tr.c.lookAt(0,0,0);
+const COLS=[['أبيض',0xf4f1ea,.55],['كرافت',0xb88b58,.8],['أسود',0x141417,.45],['عنابي',0x6b1826,.5],['كحلي',0x1c2740,.5]];
+let tKind='cup',tCol=0,tInk='orig',tSz=.6,tBgOff=true,logoImg=null,logoSrc=null;
+const prCup=document.createElement('canvas');prCup.width=2048;prCup.height=1079;
+const prTop=document.createElement('canvas');prTop.width=prTop.height=1024;
+const prFr=document.createElement('canvas');prFr.width=1024;prFr.height=470;
+const ctex=c=>{const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t};
+const tCupT=ctex(prCup),tTopT=ctex(prTop),tFrT=ctex(prFr);
+const bodyM=new THREE.MeshStandardMaterial({color:new THREE.Color(COLS[0][1]).convertSRGBToLinear(),roughness:.55,envMapIntensity:.6});
+const printM=t=>new THREE.MeshStandardMaterial({map:t,transparent:true,depthWrite:false,roughness:.5,metalness:0,envMapIntensity:.8,polygonOffset:true,polygonOffsetFactor:-2});
+const pCupM=printM(tCupT),pTopM=printM(tTopT),pFrM=printM(tFrT);
+const tCup=new THREE.Group();
+tCup.add(new THREE.Mesh(new THREE.CylinderGeometry(RT,RB,H,128,1,true),bodyM));
+tCup.add(new THREE.Mesh(new THREE.CylinderGeometry(RT*1.003,RB*1.003,H,128,1,true),pCupM));
+tCup.add(new THREE.Mesh(new THREE.CylinderGeometry(RT*.985,RB*.985,H,96,1,true),new THREE.MeshStandardMaterial({color:0xf3efe8,side:THREE.BackSide,roughness:.8})));
+{const r2=new THREE.Mesh(new THREE.TorusGeometry(RT,.04,16,128),bodyM);r2.rotation.x=Math.PI/2;r2.position.y=H/2;tCup.add(r2);
+ const b2=new THREE.Mesh(new THREE.CircleGeometry(RB*.985,64),new THREE.MeshStandardMaterial({color:0xe9e4dc}));b2.rotation.x=-Math.PI/2;b2.position.y=-H/2+.12;tCup.add(b2)}
+const tBox=new THREE.Group(),TB=2.5,TBH=1.15;
+{const b=new THREE.Mesh(RBG(TB,TBH,TB,.05),bodyM);tBox.add(b);
+ const top=new THREE.Mesh(new THREE.PlaneGeometry(TB-.1,TB-.1),pTopM);top.rotation.x=-Math.PI/2;top.position.y=TBH/2+.003;tBox.add(top);
+ const fr=new THREE.Mesh(new THREE.PlaneGeometry(TB-.1,TBH-.1),pFrM);fr.position.z=TB/2+.003;tBox.add(fr);
+ const ln=new THREE.Mesh(new THREE.BoxGeometry(TB+.004,.012,TB+.004),new THREE.MeshStandardMaterial({color:0x000000,transparent:true,opacity:.35}));ln.position.y=TBH/2-.34;tBox.add(ln)}
+tBox.visible=false;Tr.s.add(tCup,tBox);
+const tsh=new THREE.Mesh(new THREE.PlaneGeometry(4.4,4.4),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(shc),transparent:true,depthWrite:false,opacity:.8}));tsh.rotation.x=-Math.PI/2;Tr.s.add(tsh);
+function inkLogo(){ // يرجّع لوحة فيها الشعار بعد المعالجة
+ const src=logoImg;if(!src)return null;const m=1024/Math.max(src.width,src.height),w=Math.max(1,Math.round(src.width*Math.min(1,m))),h=Math.max(1,Math.round(src.height*Math.min(1,m)));
+ const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(src,0,0,w,h);
+ if(tBgOff){const d=g.getImageData(0,0,w,h),a=d.data;for(let i=0;i<a.length;i+=4){const mn=Math.min(a[i],a[i+1],a[i+2]);if(mn>238)a[i+3]=0;else if(mn>205)a[i+3]=Math.round(a[i+3]*(238-mn)/33)}g.putImageData(d,0,0)}
+ if(tInk!='orig'){g.globalCompositeOperation='source-in';if(tInk=='gold'){const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#a37b34');gr.addColorStop(.45,'#f2d79b');gr.addColorStop(.6,'#c9a45c');gr.addColorStop(1,'#8d6a2c');g.fillStyle=gr}else g.fillStyle='#fbf8f2';g.fillRect(0,0,w,h)}
+ return c}
+function placeholder(g,x,y,sz,dark){g.save();g.textAlign='center';g.direction='rtl';const col=tInk=='gold'?'#d9b66f':tInk=='white'?'#fbf8f2':dark?'#e2c387':'#7a1e2c';g.fillStyle=g.strokeStyle=col;
+ g.setLineDash([14,10]);g.lineWidth=4;g.strokeRect(x-sz*.62,y-sz*.42,sz*1.24,sz*.84);g.setLineDash([]);g.font=`700 ${sz*.2}px "Reem Kufi"`;g.fillText('شعارك هنا',x,y+sz*.07);g.restore()}
+function drawLogo(g,L,x,y,box,dark){if(!L)return placeholder(g,x,y,box,dark);const k=Math.min(box/L.width,box*.8/L.height);g.drawImage(L,x-L.width*k/2,y-L.height*k/2,L.width*k,L.height*k)}
+function paintTry(){const L=inkLogo(),dark=COLS[tCol][1]<0x808080||tCol>=2;
+ let g=prCup.getContext('2d');g.clearRect(0,0,2048,1079);[.25,.75].forEach(u=>drawLogo(g,L,u*2048,500,tSz*760,dark));
+ g=prTop.getContext('2d');g.clearRect(0,0,1024,1024);drawLogo(g,L,512,512,tSz*860,dark);
+ g=prFr.getContext('2d');g.clearRect(0,0,1024,470);drawLogo(g,L,512,240,tSz*400,dark);
+ tCupT.needsUpdate=tTopT.needsUpdate=tFrT.needsUpdate=true;
+ const met=tInk=='gold'?.85:0,ro=tInk=='gold'?.3:.5;[pCupM,pTopM,pFrM].forEach(m=>{m.metalness=met;m.roughness=ro});
+ bodyM.color.setHex(COLS[tCol][1]).convertSRGBToLinear();bodyM.envMapIntensity=tCol==2?.25:.6;bodyM.roughness=COLS[tCol][2];
+ tCup.visible=tKind=='cup';tBox.visible=tKind=='box';tDirty=true;updOrder()}
+let tDirty=true;
+const tColEl=document.getElementById('tCol');
+COLS.forEach(([n,c],i)=>{const b=document.createElement('button');b.type='button';b.title=n;b.setAttribute('aria-label',n);b.style.background='#'+c.toString(16).padStart(6,'0');if(!i)b.classList.add('on');b.onclick=()=>{tCol=i;[...tColEl.children].forEach((x,j)=>x.classList.toggle('on',j==i));paintTry()};tColEl.append(b)});
+const segs=(id,fn)=>{const el=document.getElementById(id);el.onclick=e=>{const b=e.target.closest('button');if(!b)return;[...el.children].forEach(x=>x.classList.toggle('on',x==b));fn(b.dataset.k);paintTry()}};
+segs('tKind',k=>tKind=k);segs('tInk',k=>tInk=k);
+document.getElementById('tSize').oninput=e=>{tSz=+e.target.value;paintTry()};
+document.getElementById('tBg').onchange=e=>{tBgOff=e.target.checked;paintTry()};
+const upL=document.getElementById('upL'),upT=document.getElementById('upT'),logoIn=document.getElementById('logoIn');
+function loadLogo(file){if(!file||!/^image\//.test(file.type))return;const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{logoImg=im;logoSrc=file.name;upT.textContent='تم: '+file.name.slice(0,28)+' · غيّر الشعار';paintTry()};im.src=u}
+logoIn.onchange=()=>loadLogo(logoIn.files[0]);
+['dragenter','dragover'].forEach(ev=>upL.addEventListener(ev,e=>{e.preventDefault();upL.classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>upL.addEventListener(ev,e=>{e.preventDefault();upL.classList.remove('drag')}));
+upL.addEventListener('drop',e=>loadLogo(e.dataTransfer.files[0]));
+const tOrder=document.getElementById('tOrder');
+function updOrder(){const kind=tKind=='cup'?'أكواب':'علب',ink={orig:'بألوان الشعار',gold:'بطباعة ذهبية',white:'بطباعة بيضاء'}[tInk];
+ tOrder.href='https://wa.me/966548306314?text='+encodeURIComponent(`السلام عليكم، جرّبت شعاري في موقع العلبة الأنيقة وأبغى تسعيرة:\n• المنتج: ${kind}\n• اللون: ${COLS[tCol][0]}\n• الطباعة: ${ink}\nبرسل لكم الشعار هنا في المحادثة.`)}
+document.getElementById('tSave').onclick=()=>{Tr.r.render(Tr.s,Tr.c);const a=document.createElement('a');a.download='تصميمي-العلبة-الأنيقة.png';a.href=TC.toDataURL('image/png');a.click()};
+let rotY=-Math.PI/2,vel=0,drag=null,idle=0;
+TC.addEventListener('pointerdown',e=>{drag={x:e.clientX,r:rotY};TC.setPointerCapture(e.pointerId)});
+TC.addEventListener('pointermove',e=>{if(!drag)return;const nr=drag.r+(e.clientX-drag.x)*.012;vel=nr-rotY;rotY=nr;idle=0});
+['pointerup','pointercancel'].forEach(ev=>TC.addEventListener(ev,()=>drag=null));
+paintTry();
+const tryS=document.getElementById('try');
+function tryFrame(t,dt){const r=tryS.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;
+ if(!drag){idle+=dt;vel*=.92;rotY+=vel;if(!reduce&&idle>1.2){const per=tKind=='cup'?Math.PI:Math.PI*2,k=Math.round((rotY+Math.PI/2)/per),tg=-Math.PI/2+k*per+Math.sin(t*.7)*.45;rotY+=(tg-rotY)*.035}}
+ const obj=tKind=='cup'?tCup:tBox;obj.rotation.y=tKind=='cup'?rotY:rotY+Math.PI/2-.5;
+ if(tKind=='cup'){tCup.position.y=.15;tCup.rotation.x=.12;tsh.position.y=-H/2+.15-.05;Tr.c.position.set(0,1.1,8.6)}else{tBox.position.y=-.1;tBox.rotation.x=0;tsh.position.y=-.1-TBH/2-.01;Tr.c.position.set(0,3.2,7.6)}
+ Tr.c.lookAt(0,tKind=='cup'?0:-.15,0);Tr.r.render(Tr.s,Tr.c)}
 const bstory=document.getElementById('boxStory'),btitle=document.getElementById('boxTitle'),bcap=document.getElementById('boxCap');
 
-const t0=performance.now();
+const t0=performance.now();let lastT=0;
 function frame(now){
- const t=(now-t0)/1000;
+ const t=(now-t0)/1000,dt=Math.min(.05,t-lastT);lastT=t;
+ tryFrame(t,dt);
  const p=prog(story),mob=A.w<700,e=ease(p);
  cup.position.x=mob?0:lerp(-1.3,-1.7,e);
  cup.position.y=lerp(mob?-2.5:.35,mob?-1.7:-.4,e)+(reduce?0:Math.sin(t*1.2)*.08*(1-p));
  cup.rotation.y=(reduce?0:t*.25)+p*Math.PI*4;
  cup.rotation.z=lerp(.1,-.16,e);cup.rotation.x=lerp(.16,.3,e);
- const sc=lerp(mob?.62:1.12,mob?.72:1.2,e);cup.scale.setScalar(sc);
+ const df=cupDesign(p),pop=1+Math.sin(df*Math.PI)*.06;
+ const sc=lerp(mob?.62:1.12,mob?.72:1.2,e)*pop;cup.scale.setScalar(sc);
  shadow.position.set(cup.position.x,cup.position.y-H/2*sc-.2,0);
  hero.style.opacity=Math.max(0,1-p*6);hero.style.transform=`translateY(${-p*120}px)`;hint.style.opacity=Math.max(0,1-p*10);
  beats.forEach(b=>b.classList.toggle('on',p>+b.dataset.a&&p<+b.dataset.b));
