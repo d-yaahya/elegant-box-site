@@ -18,14 +18,31 @@ const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 async function notify(env,lead,id,settings){
  if(!env.RESEND_KEY)return;
  const to=(settings.notifyEmails&&settings.notifyEmails.length?settings.notifyEmails:DEF_NOTIFY).slice(0,10);
- const rows=(lead.items||[]).map(i=>`<li>${escH(i.name)} — ${escH(i.qty)} حبة</li>`).join('')||'<li>لم يحدد منتجات</li>';
+ const rows=(lead.items||[]).map(i=>`<tr><td style="padding:10px 0;border-bottom:1px solid #2a2418;color:#e8e2d6">${escH(i.name)}</td><td style="padding:10px 0;border-bottom:1px solid #2a2418;color:#f3dca3;text-align:left;white-space:nowrap">${escH(i.qty)} حبة</td></tr>`).join('')||'<tr><td style="padding:10px 0;color:#8f8676">ما حدد منتجات</td></tr>';
  const wa='966'+lead.phone.replace(/\D/g,'').replace(/^(966|0)/,'');
- const html=`<div dir="rtl" style="font-family:Tahoma,Arial;font-size:15px;line-height:1.8;color:#15171d">
- <h2 style="color:#7a1e2c;margin:0 0 10px">طلب تسعيرة جديد #${id}</h2>
- <p><b>الاسم:</b> ${escH(lead.name)}<br><b>الجوال:</b> <a href="tel:${escH(lead.phone)}">${escH(lead.phone)}</a> · <a href="https://wa.me/${wa}">واتساب</a></p>
- <p><b>المنتجات:</b></p><ul>${rows}</ul>${lead.notes?`<p><b>ملاحظات:</b> ${escH(lead.notes)}</p>`:''}
- ${lead.specs&&lead.specs.length?`<p><b>مواصفات التصميم:</b><br>${lead.specs.map(escH).join('<br>')}</p>`:''}${lead.shot?`<p><img src="${escH(lead.shot)}" alt="التصميم" style="max-width:100%;border-radius:12px"></p>`:''}
- <p style="color:#777;font-size:13px">المصدر: ${escH(lead.source||'النموذج')}</p></div>`;
+ const site='https://alolba.com',L=t=>`<div style="font-size:12px;color:#8f8676;margin:0 0 4px">${t}</div>`;
+ const html=`<!doctype html><html dir="rtl" lang="ar"><body style="margin:0;background:#0e0d10;padding:28px 12px;font-family:Tahoma,Arial,sans-serif">
+<table role="presentation" align="center" width="100%" style="max-width:560px;background:#16151a;border:1px solid #3a2f1c;border-radius:18px;overflow:hidden">
+<tr><td style="height:4px;background:linear-gradient(90deg,#8d6a2c,#f2d79b,#c9a45c,#8d6a2c)"></td></tr>
+<tr><td style="padding:28px 28px 6px;text-align:center"><img src="${site}/brand/icon-192.png" width="56" height="56" alt="" style="display:block;margin:0 auto 10px">
+<div style="font-size:13px;color:#c9a45c;letter-spacing:.5px">العلبة الأنيقة · طلب جديد</div>
+<div style="font-size:24px;font-weight:700;color:#f4eee3;margin-top:6px">طلب تسعيرة #${id}</div></td></tr>
+<tr><td style="padding:20px 28px 4px">
+<table role="presentation" width="100%" style="background:#1c1a1f;border:1px solid #2f281b;border-radius:14px"><tr><td style="padding:16px 18px">
+${L('العميل')}<div style="font-size:18px;font-weight:700;color:#f4eee3">${escH(lead.name)||'بدون اسم'}</div>
+<div style="height:12px"></div>${L('الجوال')}<div dir="ltr" style="font-size:18px;color:#f3dca3;text-align:right">${escH(lead.phone)}</div>
+</td></tr></table></td></tr>
+<tr><td style="padding:14px 28px 4px"><table role="presentation" width="100%"><tr>
+<td width="50%" style="padding-left:6px"><a href="https://wa.me/${wa}" style="display:block;background:#1fae5a;color:#fff;text-decoration:none;text-align:center;border-radius:12px;padding:13px;font-weight:700">واتساب</a></td>
+<td width="50%" style="padding-right:6px"><a href="tel:${escH(lead.phone)}" style="display:block;background:linear-gradient(90deg,#b08a45,#f2d79b,#c9a45c);color:#1b1407;text-decoration:none;text-align:center;border-radius:12px;padding:13px;font-weight:700">اتصال</a></td></tr></table></td></tr>
+<tr><td style="padding:18px 28px 0">${L('المنتجات')}<table role="presentation" width="100%" style="font-size:15px">${rows}</table></td></tr>
+${lead.notes?`<tr><td style="padding:18px 28px 0">${L('ملاحظات العميل')}<div style="color:#e8e2d6;font-size:15px;line-height:1.8;background:#1c1a1f;border-radius:12px;padding:12px 14px">${escH(lead.notes)}</div></td></tr>`:''}
+${lead.specs&&lead.specs.length?`<tr><td style="padding:18px 28px 0">${L('مواصفات التصميم')}<div style="color:#e8e2d6;font-size:14px;line-height:1.9">${lead.specs.map(escH).join('<br>')}</div></td></tr>`:''}
+${lead.shot?`<tr><td style="padding:18px 28px 0"><img src="${escH(lead.shot)}" alt="التصميم" style="display:block;max-width:100%;border-radius:12px;border:1px solid #2f281b"></td></tr>`:''}
+<tr><td style="padding:24px 28px 26px;text-align:center"><a href="https://admin.alolba.com" style="display:inline-block;border:1px solid #c9a45c;color:#e9d3a0;text-decoration:none;border-radius:12px;padding:11px 26px;font-weight:700">افتح لوحة التحكم</a>
+<div style="color:#6f6759;font-size:12px;margin-top:14px">المصدر: ${escH(lead.source||'النموذج')}</div></td></tr>
+<tr><td style="padding:14px;text-align:center;background:#121115;color:#6f6759;font-size:12px;border-top:1px solid #2a2418">alolba.com</td></tr>
+</table></body></html>`;
  const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{authorization:`Bearer ${String(env.RESEND_KEY).trim()}`,'content-type':'application/json'},
   body:JSON.stringify({from:env.MAIL_FROM||'العلبة الأنيقة <onboarding@resend.dev>',to,subject:`طلب تسعيرة جديد من ${lead.name} #${id}`,html})});
  if(!r.ok)console.log('resend',r.status,await r.text());
