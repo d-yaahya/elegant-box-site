@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>استوديو التصميم — العلبة الأنيقة</title>
 <meta name="description" content="صمّم كوبك أو علبتك أو كيسك بهوية مشروعك وشوفه ثلاثي الأبعاد قبل الطباعة.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Aref+Ruqaa:wght@700&family=Lalezar&family=Tajawal:wght@500;800&display=swap" rel="stylesheet">
@@ -19,7 +22,7 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .app{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-rows:60px minmax(0,1fr);height:100vh;height:100dvh}
 header{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:0 18px;border-bottom:1px solid var(--line);background:var(--ink)}
-.logo{font:700 20px "Reem Kufi";color:var(--gold);text-decoration:none;line-height:1.1}.logo small{display:block;font:400 11px "IBM Plex Sans Arabic";color:var(--mute)}
+.logo{font:700 20px "Reem Kufi";color:var(--gold);text-decoration:none;line-height:1.1}.logo img{display:block;height:40px;width:auto}.logo small{display:block;font:400 11px "IBM Plex Sans Arabic";color:var(--mute)}
 header h1{font-size:17px;color:var(--txt);font-weight:500;font-family:"IBM Plex Sans Arabic";padding-inline-start:14px;border-inline-start:1px solid var(--line)}
 .hsp{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;border-radius:999px;font-weight:700;border:0;cursor:pointer;text-decoration:none;font-size:15px;white-space:nowrap}
@@ -105,7 +108,7 @@ button[disabled]{opacity:.6;cursor:wait}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></symbol></svg>
 <div class="app" id="app">
 <header>
- <a class="logo" href="/" id="brand">العلبة الأنيقة<small>مطبعة تغليف ومطبوعات</small></a>
+ <a class="logo" href="/" id="brand"><img src="/brand/logo-gold.svg" alt="العلبة الأنيقة — مطبعة تغليف ومطبوعات"></a>
  <h1>استوديو التصميم</h1>
  <div class="hsp"><a class="btn g s" href="/">→ الرئيسية</a><button class="btn gold s" id="sendTop">أرسل التصميم</button></div>
 </header>

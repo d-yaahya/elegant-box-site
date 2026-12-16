@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>العلبة الأنيقة — مطبعة تغليف ومطبوعات</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
@@ -19,6 +22,8 @@ button{font-family:inherit}
 nav{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;background:linear-gradient(#15171df0,#15171d00)}
 .logo{font:700 22px "Reem Kufi";color:var(--gold);text-decoration:none;line-height:1.2}
 .logo small{display:block;font:400 11px "IBM Plex Sans Arabic";color:var(--mute)}
+.logo img{display:block;height:46px;width:auto}footer .logo img{height:66px}
+@media(max-width:600px){nav .logo img{height:38px}}
 .navr{display:flex;align-items:center;gap:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px}
 .btn.wa{background:#1fae5b;color:#fff}.btn.call{background:transparent;color:var(--txt);box-shadow:inset 0 0 0 1.5px var(--gold)}
@@ -335,7 +340,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
 <body>
 <svg width="0" height="0" style="position:absolute"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.4Z"/></symbol><symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.6 1.2 5 3 1.4-1.8 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2Z"/></symbol></svg>
 <nav>
- <a class="logo" href="#top">العلبة الأنيقة<small>مطبعة تغليف ومطبوعات</small></a>
+ <a class="logo" href="#top"><img src="/brand/logo-gold.svg" alt="العلبة الأنيقة — مطبعة تغليف ومطبوعات"></a>
  <div class="navr">
   <a class="btn call" href="tel:+966548306314">اتصل الآن</a>
   <a class="btn wa" href="https://wa.me/966548306314" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>واتساب</a>
@@ -519,7 +524,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
 <footer>
  <div class="wrap fgrid">
   <div class="fbrand">
-   <a class="logo" href="#top">العلبة الأنيقة<small>مطبعة تغليف ومطبوعات</small></a>
+   <a class="logo" href="#top"><img src="/brand/logo-gold.svg" alt="العلبة الأنيقة — مطبعة تغليف ومطبوعات"></a>
    <p>نطبع التغليف اللي يخلّي منتجك يتكلم عن نفسه: أكواب، علب، أكياس ومطبوعات بهوية مشروعك.</p>
    <div class="fcta"><a class="btn wa" href="https://wa.me/966548306314" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>واتساب</a><a class="btn call" href="tel:+966548306314">اتصل الآن</a></div>
   </div>
@@ -770,6 +775,7 @@ const lidY0=BH-LH+.06;lid.position.y=lidY0;box.add(lid);
 B.s.add(box);
 const shc=document.createElement('canvas');shc.width=shc.height=128;{const x=shc.getContext('2d'),gr=x.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(0,0,0,.75)');gr.addColorStop(.55,'rgba(0,0,0,.35)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,128,128)}
 const bsh=new THREE.Mesh(new THREE.PlaneGeometry(4.2,4.2),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(shc),transparent:true,depthWrite:false}));bsh.rotation.x=-Math.PI/2;bsh.position.y=-.01;box.add(bsh);
+const lidIcon=new Image();lidIcon.onload=()=>paintTex();lidIcon.src='/brand/icon-gold.svg';
 function paintTex(){
  const g=lidCv.getContext('2d'),m=metCv.getContext('2d');
  g.fillStyle='#121216';g.fillRect(0,0,1024,1024);
@@ -778,7 +784,7 @@ function paintTex(){
  const art=(ctx,col)=>{ctx.save();ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=5;ctx.strokeRect(110,110,804,804);ctx.lineWidth=2;ctx.strokeRect(132,132,760,760);
   ctx.textAlign='center';ctx.direction='rtl';ctx.font='700 150px "Aref Ruqaa"';ctx.fillText('العلبة',512,480);ctx.fillText('الأنيقة',512,650);
   ctx.font='500 34px "IBM Plex Sans Arabic"';ctx.fillText('مطبعة تغليف ومطبوعات',512,770);
-  ctx.beginPath();ctx.arc(512,250,46,0,7);ctx.lineWidth=4;ctx.stroke();ctx.font='700 52px "Reem Kufi"';ctx.fillText('ع',512,268);ctx.restore()};
+  if(lidIcon.naturalWidth){let im=lidIcon;if(typeof col=='string'){const t=document.createElement('canvas');t.width=t.height=400;const x=t.getContext('2d');x.drawImage(lidIcon,0,0,400,400);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,400,400);im=t}ctx.drawImage(im,362,82,300,300)}else{ctx.beginPath();ctx.arc(512,250,46,0,7);ctx.lineWidth=4;ctx.stroke();ctx.font='700 52px "Reem Kufi"';ctx.fillText('ع',512,268)}ctx.restore()};
  art(g,gr);
  m.fillStyle='rgb(0,180,0)';m.fillRect(0,0,1024,1024);art(m,'rgb(0,64,255)');
  lidT.needsUpdate=true;metT.needsUpdate=true;
