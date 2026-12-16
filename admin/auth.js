@@ -65,9 +65,9 @@ export async function handleAuth(req,env,url){
   await env.MEDIA.put('auth/c/'+await sha(email),JSON.stringify({h:await sha(code+email),t:0}),{expirationTtl:600});
   if(env.DEV_NO_AUTH==='1'&&url.hostname==='localhost'){console.log('DEV CODE',email,code);return J({ok:true})}
   if(!env.RESEND_KEY)return J({error:'إرسال الإيميل غير مفعّل بعد'},503);
-  const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{authorization:`Bearer ${env.RESEND_KEY}`,'content-type':'application/json'},
+  const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{authorization:`Bearer ${String(env.RESEND_KEY).trim()}`,'content-type':'application/json'},
    body:JSON.stringify({from:env.MAIL_FROM||'العلبة الأنيقة <login@alolba.com>',to:[email],subject:`كود الدخول: ${code}`,html:mailHtml(code,env.SITE_URL||'https://alolba.com')})});
-  if(!r.ok){console.log('resend',r.status,await r.text());return J({error:'تعذّر إرسال الإيميل، جرّب بعد شوي'},502)}
+  if(!r.ok){const k=String(env.RESEND_KEY);console.log('resend',r.status,await r.text(),'keyinfo',k.length,k.trim().startsWith('re_'),/\s/.test(k));return J({error:'تعذّر إرسال الإيميل، جرّب بعد شوي'},502)}
   // نحسب بس الإرسال الناجح
   await bump(env,nk,900);await bump(env,'auth/ip2/'+ip,900);
   return J({ok:true});

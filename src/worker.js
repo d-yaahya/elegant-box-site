@@ -26,7 +26,7 @@ async function notify(env,lead,id,settings){
  <p><b>المنتجات:</b></p><ul>${rows}</ul>${lead.notes?`<p><b>ملاحظات:</b> ${escH(lead.notes)}</p>`:''}
  ${lead.specs&&lead.specs.length?`<p><b>مواصفات التصميم:</b><br>${lead.specs.map(escH).join('<br>')}</p>`:''}${lead.shot?`<p><img src="${escH(lead.shot)}" alt="التصميم" style="max-width:100%;border-radius:12px"></p>`:''}
  <p style="color:#777;font-size:13px">المصدر: ${escH(lead.source||'النموذج')}</p></div>`;
- const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{authorization:`Bearer ${env.RESEND_KEY}`,'content-type':'application/json'},
+ const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{authorization:`Bearer ${String(env.RESEND_KEY).trim()}`,'content-type':'application/json'},
   body:JSON.stringify({from:env.MAIL_FROM||'العلبة الأنيقة <onboarding@resend.dev>',to,subject:`طلب تسعيرة جديد من ${lead.name} #${id}`,html})});
  if(!r.ok)console.log('resend',r.status,await r.text());
 }
