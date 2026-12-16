@@ -366,7 +366,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
   <div class="beat" data-a=".46" data-b=".7"><i>ألوان مطابقة</i><b>لون هويتك كما هو بالضبط</b><span>نطابق ألوان شعارك قبل الطباعة ونرسل لك عينة للاعتماد.</span></div>
   <div class="beat" data-a=".72" data-b="1.1"><i>كل الأحجام</i><b>كميات تناسب البدايات والفروع</b><span>من أول طلبية لمشروعك الجديد إلى توريد مستمر لكل فروعك.</span></div>
   <div class="hint" id="hint">مرّر للأسفل</div>
-  <div id="cupTag" aria-live="polite"><span>التصميم</span><b id="cupName">بهوية عميل</b><span class="dots"><i class="on"></i><i></i><i></i><i></i></span></div>
+  <div id="cupTag" aria-live="polite"><span>التصميم</span><b id="cupName">هوية العلبة الأنيقة</b><span class="dots"><i class="on"></i><i></i><i></i><i></i></span></div>
  </div>
 </section>
 
@@ -710,8 +710,9 @@ const bot=new THREE.Mesh(new THREE.CircleGeometry(RB*.985,64),new THREE.MeshStan
 A.s.add(cup);
 
 const CW=2048,CH=1079,designs=[{n:'بهوية عميل',rim:0xf6f3ee}],dTex=[tex('tex/cup.jpg')];
-[['كرافت طبيعي','kraft',0xc29a6a],['أسود بطباعة ذهبية','black',0x17171a],['أبيض كلاسيك','white',0xf6f3ee]].forEach(([n,k,rimc])=>{const cv=document.createElement('canvas');cv.width=CW;cv.height=CH;const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;designs.push({n,k,rim:rimc,cv,t});dTex.push(t)});
-function paintCups(){designs.slice(1).forEach(d=>{const g=d.cv.getContext('2d'),k=d.k;let ink;
+[['كرافت طبيعي','kraft',0xc29a6a],['هوية العلبة الأنيقة','black',0x17171a],['أبيض كلاسيك','white',0xf6f3ee]].forEach(([n,k,rimc])=>{const cv=document.createElement('canvas');cv.width=CW;cv.height=CH;const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;designs.push({n,k,rim:rimc,cv,t});dTex.push(t)});
+const cupLogo=new Image();cupLogo.onload=()=>paintCups();cupLogo.src='/brand/logo-stacked-gold.svg';
+function paintCups(){designs.filter(d=>d.cv).forEach(d=>{const g=d.cv.getContext('2d'),k=d.k;let ink;
  if(k=='kraft'){g.fillStyle='#b88b58';g.fillRect(0,0,CW,CH);for(let i=0;i<14000;i++){g.fillStyle=Math.random()<.5?`rgba(90,55,25,${Math.random()*.12})`:`rgba(255,235,200,${Math.random()*.1})`;g.fillRect(Math.random()*CW,Math.random()*CH,2+Math.random()*10,1)}ink='#2e1f12';
   g.fillStyle=ink;g.fillRect(0,CH-120,CW,10);g.fillRect(0,110,CW,4)}
  else if(k=='black'){g.fillStyle='#121215';g.fillRect(0,0,CW,CH);for(let i=0;i<6000;i++){g.fillStyle=`rgba(255,255,255,${Math.random()*.03})`;g.fillRect(Math.random()*CW,Math.random()*CH,2,1)}
@@ -719,10 +720,12 @@ function paintCups(){designs.slice(1).forEach(d=>{const g=d.cv.getContext('2d'),
  else{g.fillStyle='#f7f3ec';g.fillRect(0,0,CW,CH);ink='#7a1e2c';g.save();g.globalAlpha=.07;g.fillStyle=ink;g.font='700 46px "Reem Kufi"';g.textAlign='center';for(let y=60;y<CH;y+=110)for(let x=(y/110%2)*90;x<CW;x+=180)g.fillText('ع',x,y);g.restore();
   g.fillStyle=ink;g.fillRect(0,CH-150,CW,44)}
  g.textAlign='center';g.direction='rtl';
- [.25,.75].forEach(u=>{const x=u*CW;g.fillStyle=ink;g.strokeStyle=ink;g.lineWidth=5;g.beginPath();g.arc(x,330,70,0,7);g.stroke();g.font='700 80px "Reem Kufi"';g.fillText('ع',x,358);
-  g.font='700 132px "Aref Ruqaa"';g.fillText('العلبة الأنيقة',x,560);g.font='500 40px "IBM Plex Sans Arabic"';g.fillText('مطبعة تغليف ومطبوعات',x,640)});
+ if(cupLogo.naturalWidth){const h=640,w=h*cupLogo.naturalWidth/cupLogo.naturalHeight;let im=cupLogo;
+  if(k!='black'){const t=document.createElement('canvas');t.width=Math.round(w);t.height=h;const x=t.getContext('2d');x.drawImage(cupLogo,0,0,w,h);x.globalCompositeOperation='source-in';x.fillStyle=ink;x.fillRect(0,0,w,h);im=t}
+  [.25,.75].forEach(u=>g.drawImage(im,u*CW-w/2,CH/2-h/2-20,w,h))}
  d.t.needsUpdate=true})}
 paintCups();
+{const o=[2,0,1,3],D=o.map(i=>designs[i]),T=o.map(i=>dTex[i]);designs.splice(0,4,...D);dTex.splice(0,4,...T)}
 const cupMat=cup.children[0].material,overM=new THREE.MeshStandardMaterial({map:dTex[1],roughness:.5,envMapIntensity:.6,transparent:true,opacity:0,depthWrite:false});
 const over=new THREE.Mesh(new THREE.CylinderGeometry(RT*1.004,RB*1.004,H,128,1,true),overM);cup.add(over);
 const cupTag=document.getElementById('cupTag'),cupName=document.getElementById('cupName'),cdots=[...cupTag.querySelectorAll('.dots i')];let lastD=-1;
