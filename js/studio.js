@@ -315,12 +315,13 @@ $('#sf').onsubmit=async e=>{if(e.submitter&&e.submitter.value=='x')return;e.prev
  if(shotBlob)fd.append('shot',shotBlob,'design.jpg');if(S.logoFile)fd.append('logo',S.logoFile,S.logoFile.name);if(S.wrapFile)fd.append('wrap',S.wrapFile,S.wrapFile.name);
  const b=$('#fsub');b.disabled=true;b.textContent='جاري الإرسال…';
  try{const r=await fetch('/api/design',{method:'POST',body:fd});const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||'x');
+  location.href=`/thanks?id=${encodeURIComponent(j.id)}&src=design`;return;
   $('#doneT').textContent=`رقم طلبك ${j.id}. وصل التصميم مع شعارك لفريق المبيعات، وبيتواصلون معك بعرض السعر.`;$('#waDone').href=waUrl(waText(j.id));dlg.classList.add('sent')}
  catch(err){fm.className='fmsg err';fm.textContent=err.message=='captcha'?'تأكد من خانة التحقق وحاول مرة ثانية.':err.message=='big'?'حجم الملفات كبير، صغّرها وحاول مرة ثانية.':'ما قدرنا نرسل الآن. أرسل عبر واتساب وبنرد عليك فورًا.';if(window.turnstile&&tsId!==null)turnstile.reset(tsId)}
  finally{b.disabled=false;b.textContent='أرسل للمطبعة'}};
 
 // إعدادات الموقع (الرقم والاسم من لوحة التحكم)
-fetch('/api/site').then(r=>r.ok?r.json():null).then(d=>{const st=d&&d.settings;if(!st)return;if(st.whatsapp){const n=st.whatsapp.replace(/\D/g,'').replace(/^0/,'966');if(n.length>=11)WA=n}if(st.name)$('#brand').firstChild.nodeValue=st.name;
+fetch('/api/site').then(r=>r.ok?r.json():null).then(d=>{const st=d&&d.settings;if(!st)return;window.initTracking&&initTracking(st);if(st.whatsapp){const n=st.whatsapp.replace(/\D/g,'').replace(/^0/,'966');if(n.length>=11)WA=n}if(st.name)$('#brand').firstChild.nodeValue=st.name;
  const R2=document.documentElement.style;if(st.colors)for(const[k,v]of Object.entries(st.colors))if(/^#[0-9a-f]{6}$/i.test(v))R2.setProperty('--'+k,v)}).catch(()=>{});
 
 // بدء

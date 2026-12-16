@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شكرًا لك — العلبة الأنيقة</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- ===== Google Analytics / Google Ads =====
+ صفحة الشكر هي صفحة التحويل. تسجيل التحويل يتم تلقائيًا إذا أضفت معرّف Google Ads وتسمية التحويل من لوحة التحكم ← المحتوى والألوان ← التتبع.
+ ===== -->
+<script src="/js/track.js" defer></script>
+<style>
+:root{color-scheme:dark;--ink:#15171d;--gold:#c9a45c;--gold2:#e2c387;--txt:#f4eee3;--mute:#b9b2a5}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;color:var(--txt);font:17px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;
+ background:radial-gradient(70% 60% at 80% 0%,#4a1220,transparent 60%),radial-gradient(60% 60% at 0% 100%,#3a2a12,transparent 60%),#121318}
+.c{width:min(520px,100%);text-align:center}
+.logo{display:block;width:max-content;margin:0 auto}.logo img{height:56px;margin-bottom:26px;display:block}
+.ok{width:96px;height:96px;margin:0 auto 22px}
+.ok circle,.ok path{fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:d .8s ease-out forwards}
+.ok path{stroke:var(--gold2);stroke-width:6;animation-delay:.6s}
+@keyframes d{to{stroke-dashoffset:0}}
+h1{font:700 clamp(34px,7vw,48px)/1.2 "Reem Kufi";margin:0 0 10px;background:linear-gradient(100deg,#f4eee3,#e2c387 50%,#f4eee3);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{color:var(--mute);margin:0 0 8px}
+.no{display:inline-block;margin:12px 0 26px;padding:6px 18px;border-radius:999px;box-shadow:inset 0 0 0 1px #c9a45c66;color:var(--gold2);font-weight:700}
+.btns{display:grid;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:999px;font-weight:700;text-decoration:none}
+.wa{background:#1fae5b;color:#fff}.g{box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--txt)}
+@media(prefers-reduced-motion:reduce){.ok circle,.ok path{animation:none;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<main class="c">
+ <a class="logo" href="/"><img src="/brand/logo-gold.svg" alt="العلبة الأنيقة"></a>
+ <svg class="ok" viewBox="0 0 96 96" aria-hidden="true"><circle pathLength="1" cx="48" cy="48" r="44"/><path pathLength="1" d="M30 50l12 12 24-26"/></svg>
+ <h1>وصلنا طلبك، شكرًا لك</h1>
+ <p id="msg">فريق المبيعات بيتواصل معك قريب بعرض السعر.</p>
+ <div class="no" id="no" hidden></div>
+ <div class="btns">
+  <a class="btn wa" id="wa" href="https://wa.me/966548306314" target="_blank" rel="noopener">تابع معنا على واتساب</a>
+  <a class="btn g" href="/">رجوع للموقع</a>
+ </div>
+</main>
+<script>
+(()=>{const q=new URLSearchParams(location.search),id=(q.get('id')||'').replace(/\D/g,'').slice(0,10),src=q.get('src')=='design'?'design':'form';
+ window.__conv=id||'1';window.__convSrc=src;let WA='966548306314';
+ if(id){const n=document.getElementById('no');n.textContent='رقم طلبك: '+id;n.hidden=false}
+ if(src=='design')document.getElementById('msg').textContent='وصل تصميمك مع ملفاتك، وفريق المبيعات بيتواصل معك قريب بعرض السعر.';
+ const setWa=()=>{document.getElementById('wa').href=`https://wa.me/${WA}?text=${encodeURIComponent('السلام عليكم، أرسلت طلب من الموقع'+(id?` رقمه ${id}`:'')+' وأبغى أتابع معكم.')}`};setWa();
+ fetch('/api/site').then(r=>r.ok?r.json():null).then(d=>{const st=d&&d.settings||{};if(st.whatsapp){const n=st.whatsapp.replace(/\D/g,'').replace(/^0/,'966');if(n.length>=11){WA=n;setWa()}}
+  const go=()=>window.initTracking?initTracking(st):setTimeout(go,100);go()}).catch(()=>{});
+ try{navigator.sendBeacon('/api/hit',new Blob([JSON.stringify({k:'view'})],{type:'application/json'}))}catch(e){}
+})();
+</script>
+</body>
+</html>

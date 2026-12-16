@@ -94,6 +94,11 @@ details summary{cursor:pointer;color:var(--mute);margin-top:10px}
   <label>العنوان<input name="address" placeholder="المملكة العربية السعودية"></label>
   <label>إيميلات إشعارات الطلبات (افصل بفاصلة)<input name="notifyEmails" dir="ltr" placeholder="sales@example.com, manager@example.com"></label>
  </div></div>
+ <div class="card"><h3>التتبع (Google)</h3><div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+  <label>معرّف Google Analytics 4<input name="ga4" dir="ltr" placeholder="G-XXXXXXXXXX"></label>
+  <label>معرّف Google Ads<input name="adsId" dir="ltr" placeholder="AW-1234567890"></label>
+  <label>تسمية التحويل (Conversion label)<input name="adsLabel" dir="ltr" placeholder="AbCdEfGhIj"></label>
+ </div><p style="color:var(--mute);font-size:13px;margin:10px 0 0">اتركها فاضية إذا ما تستخدمها. التحويل يُحسب تلقائيًا في صفحة الشكر بعد إرسال أي طلب.</p></div>
  <div class="card"><h3>الألوان</h3><div class="cols" id="colors"></div><p style="color:var(--mute);font-size:13px;margin:10px 0 0">اترك اللون كما هو إذا ما تبي تغيّره. زر «استرجاع» يرجع ألوان الهوية الأصلية.</p></div>
  <div class="bar"><button class="btn" type="submit">حفظ ونشر في الموقع</button><button class="btn g" type="button" id="cres">استرجاع الألوان الأصلية</button></div>
  </form>
@@ -179,9 +184,9 @@ const sf=$('#sf');
 $('#colors').innerHTML=Object.keys(DEFC).map(k=>`<label>${CN[k]}<span class="cl"><input type="color" data-c="${k}"><input data-ct="${k}" dir="ltr" maxlength="7"></span></label>`).join('');
 $('#colors').oninput=e=>{const k=e.target.dataset.c||e.target.dataset.ct;if(!k)return;const v=e.target.value;if(e.target.dataset.c)sf.querySelector(`[data-ct="${k}"]`).value=v;else if(/^#[0-9a-f]{6}$/i.test(v))sf.querySelector(`[data-c="${k}"]`).value=v};
 const setC=c=>Object.keys(DEFC).forEach(k=>{const v=c?.[k]||DEFC[k];sf.querySelector(`[data-c="${k}"]`).value=v;sf.querySelector(`[data-ct="${k}"]`).value=v});
-async function loadSet(){const s=await api('settings');['name','tagline','heroTitle','heroText','phone','whatsapp','address'].forEach(k=>sf[k].value=s[k]||'');sf.notifyEmails.value=(s.notifyEmails||[]).join(', ');setC(s.colors)}
+async function loadSet(){const s=await api('settings');['name','tagline','heroTitle','heroText','phone','whatsapp','address','ga4','adsId','adsLabel'].forEach(k=>sf[k].value=s[k]||'');sf.notifyEmails.value=(s.notifyEmails||[]).join(', ');setC(s.colors)}
 $('#cres').onclick=()=>setC(null);
-sf.onsubmit=async e=>{e.preventDefault();const o={colors:{}};['name','tagline','heroTitle','heroText','phone','whatsapp','address'].forEach(k=>o[k]=sf[k].value.trim());o.notifyEmails=sf.notifyEmails.value.split(/[,،\s]+/).filter(Boolean);
+sf.onsubmit=async e=>{e.preventDefault();const o={colors:{}};['name','tagline','heroTitle','heroText','phone','whatsapp','address','ga4','adsId','adsLabel'].forEach(k=>o[k]=sf[k].value.trim());o.notifyEmails=sf.notifyEmails.value.split(/[,،\s]+/).filter(Boolean);
  Object.keys(DEFC).forEach(k=>{const v=sf.querySelector(`[data-ct="${k}"]`).value.trim();if(v.toLowerCase()!=DEFC[k])o.colors[k]=v});
  try{await api('settings',{method:'PUT',body:JSON.stringify(o)});toast('تم الحفظ، يظهر في الموقع خلال دقيقة')}catch(err){toast(err.message)}};
 // ===== الإحصائيات

@@ -54,6 +54,9 @@ export default{
    if(p==='/api/settings'&&m==='PUT'){const b=await req.json(),o={};
     for(const k of SITE_KEYS)if(b[k])o[k]=clean(b[k],300);
     o.colors={};for(const k of COLOR_KEYS)if(/^#[0-9a-f]{6}$/i.test(b.colors?.[k]||''))o.colors[k]=b.colors[k];
+    if(/^G-[A-Z0-9]{4,20}$/.test(b.ga4||''))o.ga4=b.ga4;
+    if(/^AW-\d{5,15}$/.test(b.adsId||''))o.adsId=b.adsId;
+    if(/^[\w-]{4,40}$/.test(b.adsLabel||''))o.adsLabel=b.adsLabel;
     o.notifyEmails=(Array.isArray(b.notifyEmails)?b.notifyEmails:[]).map(e=>clean(e,120)).filter(e=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)).slice(0,10);
     await DB.prepare("INSERT INTO settings(k,v) VALUES('site',?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(JSON.stringify(o)).run();return J({ok:true})}
    // آراء العملاء
