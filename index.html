@@ -558,7 +558,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold)}
    <p>نطبع التغليف اللي يخلّي منتجك يتكلم عن نفسه: أكواب، علب، أكياس ومطبوعات بهوية مشروعك.</p>
    <div class="fcta"><a class="btn wa" href="https://wa.me/966548306314" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>واتساب</a><a class="btn call" href="tel:+966548306314">اتصل الآن</a></div>
   </div>
-  <div><h4>المنتجات</h4><ul id="fcats"></ul></div>
+  <div><h4>المنتجات</h4><ul id="fcats"><li><a href="/c/%D8%A3%D9%83%D9%88%D8%A7%D8%A8">أكواب</a></li><li><a href="/c/%D8%B9%D9%84%D8%A8-%D9%87%D8%AF%D8%A7%D9%8A%D8%A7">علب هدايا</a></li><li><a href="/c/%D8%B9%D9%84%D8%A8-%D9%85%D8%B7%D8%A7%D8%B9%D9%85">علب مطاعم</a></li><li><a href="/c/%D8%AD%D9%84%D9%88%D9%8A%D8%A7%D8%AA">حلويات</a></li><li><a href="/c/%D8%A3%D9%83%D9%8A%D8%A7%D8%B3">أكياس</a></li><li><a href="/c/%D9%85%D8%B7%D8%A8%D9%88%D8%B9%D8%A7%D8%AA">مطبوعات</a></li></ul></div>
   <div><h4>روابط سريعة</h4><ul><li><a href="#products">اختر منتجاتك</a></li><li><a href="#promise">وعدنا لك</a></li><li><a href="#how">كيف نشتغل</a></li><li><a href="#join">سجّل اهتمامك</a></li><li><a href="/about">من نحن</a></li><li><a href="/contact">تواصل معنا</a></li></ul></div>
   <div><h4>تواصل معنا</h4><ul><li><a href="https://wa.me/966548306314" target="_blank" rel="noopener">واتساب: 0548306314</a></li><li><a href="tel:+966548306314">اتصال: 0548306314</a></li><li>المملكة العربية السعودية</li></ul></div>
  </div>
@@ -596,16 +596,15 @@ let cart={};try{cart=JSON.parse(localStorage.getItem('elbox-cart')||'{}')}catch(
 const save=()=>{try{localStorage.setItem('elbox-cart',JSON.stringify(cart))}catch(e){}};
 let cats;
 const chips=document.getElementById('chips'),grid=document.getElementById('grid'),cartBtn=document.getElementById('cartBtn'),count=document.getElementById('count');
+const slug=s=>String(s||'').trim().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'').toLowerCase().slice(0,80);
 function buildCats(){cats=['الكل',...new Set(P.map(p=>p[2]))];
-document.getElementById('fcats').innerHTML=cats.slice(1).map(c=>`<li><a href="#products" data-c="${esc(c)}">${esc(c)}</a></li>`).join('');
+document.getElementById('fcats').innerHTML=cats.slice(1).map(c=>`<li><a href="/c/${encodeURIComponent(slug(c))}">${esc(c)}</a></li>`).join('');
 chips.innerHTML=cats.map((c,i)=>`<button class="chip" aria-pressed="${i==0}">${esc(c)}</button>`).join('')}
 buildCats();
-const slug=s=>String(s||'').trim().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'').toLowerCase().slice(0,80);
 let cur='الكل',shown=8;const STEP=8;
 const draw=()=>{const L=P.filter(p=>cur=='الكل'||p[2]==cur);document.getElementById('more').style.display=L.length>shown?'':'none';grid.innerHTML=L.slice(0,shown).map(p=>{const on=!!cart[p[0]];return `<div class="card" data-id="${p[0]}"><div class="ph"><img src="${src(p[0])}" alt="${esc(p[1])}" loading="lazy"><button class="fav" aria-pressed="${on}" aria-label="أضف ${esc(p[1])} للمفضلة"><svg><use href="#heart"/></svg></button></div><div class="cb"><div><h3><a href="/p/${encodeURIComponent(p[4]||slug(p[1]))}">${esc(p[1])}</a></h3><small><a href="/c/${encodeURIComponent(slug(p[2]))}">${esc(p[2])}</a></small></div><button class="add ${on?'in':''}">${on?'✓ في قائمتك':'أضف'}</button></div></div>`}).join('')};
 const setCat=c=>{cur=c;shown=STEP;chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.textContent==c));draw()};
 chips.onclick=e=>{const b=e.target.closest('.chip');if(b)setCat(b.textContent)};
-document.getElementById('fcats').onclick=e=>{const a=e.target.closest('a');if(a)setCat(a.dataset.c)};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function bump(){cartBtn.classList.remove('bump');void cartBtn.offsetWidth;cartBtn.classList.add('bump')}
 function fly(img){
