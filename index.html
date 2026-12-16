@@ -776,11 +776,19 @@ addM(new THREE.BoxGeometry(iw,.02,idp),liningM,0,T+.01,0,base);
 const tissue=new THREE.Mesh(new THREE.PlaneGeometry(iw*.98,idp*.98,24,24),new THREE.MeshStandardMaterial({color:0xd9c9ad,roughness:.95,envMapIntensity:.3,side:THREE.DoubleSide}));
 {const p=tissue.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(p.getX(i)*5)*.03+Math.cos(p.getY(i)*7)*.025);tissue.geometry.computeVertexNormals()}
 tissue.rotation.x=-Math.PI/2;tissue.position.y=BH*.55;base.add(tissue);
-const cardCv=document.createElement('canvas');cardCv.width=1024;cardCv.height=640;
-const cardT=new THREE.CanvasTexture(cardCv);cardT.encoding=THREE.sRGBEncoding;cardT.anisotropy=8;
-const cardM=new THREE.MeshStandardMaterial({color:0xf5efe3,roughness:.7});
-const card=new THREE.Mesh(new THREE.BoxGeometry(1.7,.02,1.06),[cardM,cardM,new THREE.MeshStandardMaterial({map:cardT,roughness:.6}),cardM,cardM,cardM]);
+// بطاقة العمل: وجه وقفا ثلاثية الأبعاد
+const BCW=1.76,BCH=1.1,BCT=.03,BCX=2048,BCY=1280;
+const mkCv=()=>{const c=document.createElement('canvas');c.width=BCX;c.height=BCY;return c};
+const cardF=mkCv(),cardB=mkCv();
+const mkT=cv=>{const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;t.anisotropy=B.r.capabilities.getMaxAnisotropy();return t};
+const cardFT=mkT(cardF),cardBT=mkT(cardB);
+const faceM=t=>new THREE.MeshStandardMaterial({map:t,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.5,roughness:.95,metalness:0,envMapIntensity:.05});
+const card=new THREE.Group(),cardSpin=new THREE.Group();card.add(cardSpin);
+cardSpin.add(new THREE.Mesh(RBG(BCW,BCT,BCH,.012),new THREE.MeshStandardMaterial({color:0xc9a45c,metalness:.85,roughness:.3,envMapIntensity:.9})));
+const cFront=new THREE.Mesh(new THREE.PlaneGeometry(BCW-.004,BCH-.004),faceM(cardFT));cFront.rotation.x=-Math.PI/2;cFront.position.y=BCT/2+.0015;cardSpin.add(cFront);
+const cBack=new THREE.Mesh(new THREE.PlaneGeometry(BCW-.004,BCH-.004),faceM(cardBT));cBack.rotation.x=Math.PI/2;cBack.rotation.z=Math.PI;cBack.position.y=-BCT/2-.0015;cardSpin.add(cBack);
 card.position.y=BH*.6;base.add(card);
+const cardLogo=new Image();cardLogo.onload=()=>paintCard();cardLogo.src='/brand/logo-stacked-gold.svg';
 box.add(base);
 const lid=new THREE.Group();
 const lidCv=document.createElement('canvas');lidCv.width=lidCv.height=1024;const metCv=document.createElement('canvas');metCv.width=metCv.height=1024;
@@ -811,12 +819,40 @@ function paintTex(){
  art(g,gr);
  m.fillStyle='rgb(0,180,0)';m.fillRect(0,0,1024,1024);art(m,'rgb(0,64,255)');
  lidT.needsUpdate=true;metT.needsUpdate=true;
- const c=cardCv.getContext('2d');c.fillStyle='#f6f0e4';c.fillRect(0,0,1024,640);c.strokeStyle='#c9a45c';c.lineWidth=4;c.strokeRect(40,40,944,560);
- c.fillStyle='#5a1420';c.textAlign='center';c.direction='rtl';c.font='700 92px "Aref Ruqaa"';c.fillText('صُنعت بعناية لك',512,300);
- c.fillStyle='#8a6a2e';c.font='500 40px "IBM Plex Sans Arabic"';c.fillText('شكرًا لثقتك بالعلبة الأنيقة',512,400);cardT.needsUpdate=true;
+ paintCard();
+}
+function paintCard(){
+ const gold=c=>{const g=c.createLinearGradient(0,0,BCX,BCY);g.addColorStop(0,'#a07a35');g.addColorStop(.42,'#f3dca3');g.addColorStop(.58,'#c9a45c');g.addColorStop(1,'#8d6a2c');return g};
+ // الوجه: أسود مطفي مع ذهبي
+ let c=cardF.getContext('2d');c.fillStyle='#0c0b0d';c.fillRect(0,0,BCX,BCY);
+ for(let i=0;i<14000;i++){c.fillStyle=`rgba(255,255,255,${Math.random()*.03})`;c.fillRect(Math.random()*BCX,Math.random()*BCY,2,2)}
+ const rg=c.createRadialGradient(BCX/2,BCY*.45,40,BCX/2,BCY*.45,BCX*.6);rg.addColorStop(0,'rgba(201,164,92,.12)');rg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=rg;c.fillRect(0,0,BCX,BCY);
+ c.strokeStyle=gold(c);c.lineWidth=5;c.strokeRect(70,70,BCX-140,BCY-140);c.lineWidth=2;c.strokeRect(96,96,BCX-192,BCY-192);
+ if(cardLogo.naturalWidth){const h=560,w=h*cardLogo.naturalWidth/cardLogo.naturalHeight;c.drawImage(cardLogo,(BCX-w)/2,BCY*.42-h/2,w,h)}
+ else{c.fillStyle=gold(c);c.textAlign='center';c.direction='rtl';c.font='700 190px "Aref Ruqaa"';c.fillText('العلبة الأنيقة',BCX/2,BCY*.47)}
+ c.fillStyle=gold(c);c.fillRect(BCX/2-180,BCY*.76,360,3);
+ c.textAlign='center';c.direction='rtl';c.fillStyle='#e9d3a0';c.font='500 70px "IBM Plex Sans Arabic"';c.fillText('مطبعة تغليف ومطبوعات فاخرة',BCX/2,BCY*.86);
+ cardFT.needsUpdate=true;
+ // القفا: عاجي مع بيانات التواصل
+ c=cardB.getContext('2d');c.fillStyle='#f6efe2';c.fillRect(0,0,BCX,BCY);
+ for(let i=0;i<12000;i++){c.fillStyle=`rgba(120,90,40,${Math.random()*.035})`;c.fillRect(Math.random()*BCX,Math.random()*BCY,2,2)}
+ c.fillStyle='#5a1420';c.fillRect(BCX-150,0,150,BCY);
+ c.fillStyle=gold(c);c.fillRect(BCX-158,0,8,BCY);
+ if(lidIcon.naturalWidth){c.save();c.translate(BCX-75,BCY/2);c.globalAlpha=.95;c.drawImage(lidIcon,-58,-58,116,116);c.restore()}
+ c.direction='rtl';c.textAlign='right';const R=BCX-260;
+ c.fillStyle='#5a1420';c.font='700 150px "Aref Ruqaa"';c.fillText('صُنعت بعناية لك',R,300);
+ c.fillStyle='#7a5a22';c.font='500 64px "IBM Plex Sans Arabic"';c.fillText('شكرًا لثقتك بالعلبة الأنيقة',R,410);
+ c.fillStyle=gold(c);c.fillRect(R-620,470,620,4);
+ const rows=[['جوال','054 830 6314'],['واتساب','054 830 6314'],['الموقع','المملكة العربية السعودية']];
+ rows.forEach(([k,v],i)=>{const y=640+i*170;
+  c.save();c.translate(R-30,y-24);c.rotate(Math.PI/4);c.fillStyle='#5a1420';c.fillRect(-22,-22,44,44);c.fillStyle='#e9cf8f';c.fillRect(-9,-9,18,18);c.restore();
+  c.textAlign='right';c.fillStyle='#6b4f1f';c.font='600 58px "IBM Plex Sans Arabic"';c.fillText(k,R-90,y);
+  c.fillStyle='#1d1715';c.font='700 74px "IBM Plex Sans Arabic"';const vx=R-400;
+  if(/\d/.test(v)){c.save();c.direction='ltr';c.textAlign='right';c.fillText(v,vx,y+4);c.restore()}else c.fillText(v,vx,y+4)});
+ cardBT.needsUpdate=true;
 }
 paintTex();
-Promise.all(['700 150px "Aref Ruqaa"','700 52px "Reem Kufi"','500 34px "IBM Plex Sans Arabic"'].map(f=>document.fonts.load(f))).then(()=>{paintTex();paintCups();paintTry()},()=>{});
+Promise.all(['700 150px "Aref Ruqaa"','700 52px "Reem Kufi"','500 34px "IBM Plex Sans Arabic"','700 34px "IBM Plex Sans Arabic"'].map(f=>document.fonts.load(f))).then(()=>{paintTex();paintCups();paintTry()},()=>{});
 
 // ---- جرّب شعارك
 const TC=document.getElementById('tryCanvas'),Tr=stage(TC,30,true);Tr.c.position.set(0,1.2,8.2);Tr.c.lookAt(0,0,0);
@@ -888,6 +924,7 @@ function tryFrame(t,dt){const r=tryS.getBoundingClientRect();if(r.top>innerHeigh
  const obj=tKind=='cup'?tCup:tBox;obj.rotation.y=tKind=='cup'?rotY:rotY+Math.PI/2-.5;
  if(tKind=='cup'){tCup.position.y=.15;tCup.rotation.x=.12;tsh.position.y=-H/2+.15-.05;Tr.c.position.set(0,1.1,8.6)}else{tBox.position.y=-.1;tBox.rotation.x=0;tsh.position.y=-.1-TBH/2-.01;Tr.c.position.set(0,3.2,7.6)}
  Tr.c.lookAt(0,tKind=='cup'?0:-.15,0);Tr.r.render(Tr.s,Tr.c)}
+let lastScrollT=0,flipClock=0,spin=0,spinTarget=0,spinBase=0;addEventListener('scroll',()=>{lastScrollT=performance.now()},{passive:true});
 const bstory=document.getElementById('boxStory'),btitle=document.getElementById('boxTitle'),bcap=document.getElementById('boxCap');
 
 const t0=performance.now();let lastT=0;
@@ -912,7 +949,13 @@ function frame(now){
   box.rotation.y=lerp(-.9,-.35,intro)+(reduce?0:Math.sin(t*.5)*.04)+open*.25;
   box.position.y=-.75;
   lid.position.y=lidY0+open*1.45;lid.position.z=-open*.7;lid.rotation.x=-open*.45;lid.rotation.z=open*.12;
-  card.position.y=BH*.6+rise*1.25;card.rotation.x=rise*.9;card.position.z=rise*.35;
+  card.position.y=BH*.6+rise*1.3;card.rotation.x=rise*1.02;const bmob=B.w<700;card.position.z=rise*(bmob?1.4:.7);card.scale.setScalar(1+rise*(bmob?.85:.32));
+  // يدور لحاله إذا توقف العميل عند البطاقة: يعرض الوجه ثم القفا
+  const idle=rise>.97&&now-lastScrollT>900&&!reduce;
+  if(idle){if(!flipClock)flipClock=now;const ft=(now-flipClock)/1000,per=3.6,k=ft%per,f=Math.floor(ft/per);spinTarget=spinBase+(f+(k>2.4?ease(clamp((k-2.4)/1.2)):0))*Math.PI}
+  else if(flipClock){flipClock=0;spinBase=spinTarget=Math.round(spin/(2*Math.PI))*2*Math.PI}
+  spin+=(spinTarget-spin)*(idle?1:Math.min(1,dt*5));
+  cardSpin.rotation.z=spin;cardSpin.rotation.x=reduce?0:Math.sin(t*.9)*.04*rise;
   const dist=lerp(9.5,9,open)*fit;
   B.c.position.set(0,dist*.52,dist*.86);B.c.lookAt(0,lerp(-.1,.45,open),0);
   btitle.style.opacity=Math.max(0,1-open*2.2);bcap.style.opacity=rise;
