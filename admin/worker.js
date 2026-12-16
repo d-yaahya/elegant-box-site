@@ -18,6 +18,7 @@ async function verifyAccess(req,env){
  const aud=Array.isArray(pay.aud)?pay.aud:[pay.aud];if(env.ACCESS_AUD&&!aud.includes(env.ACCESS_AUD))return null;
  return pay.email||'service';
 }
+const slugify=s=>String(s||'').trim().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'').toLowerCase().slice(0,80);
 const SITE_KEYS=['name','tagline','heroTitle','heroText','phone','whatsapp','address'];
 const COLOR_KEYS=['gold','gold2','ink','ink2','paper','wine'];
 export default{
@@ -46,9 +47,11 @@ export default{
    if(p==='/api/products'&&m==='GET')return J((await DB.prepare('SELECT * FROM products ORDER BY sort,rowid').all()).results);
    if(p==='/api/products'&&m==='POST'){const b=await req.json();const id=clean(b.id,60).replace(/[^\w-]/g,'')||('p'+Date.now().toString(36));
     const name=clean(b.name,120),cat=clean(b.cat,40);if(!name||!cat)return J({error:'الاسم والقسم مطلوبين'},400);
-    await DB.prepare(`INSERT INTO products(id,name,cat,img,note,sort,active,updated) VALUES(?,?,?,?,?,?,?,datetime('now'))
-     ON CONFLICT(id) DO UPDATE SET name=excluded.name,cat=excluded.cat,img=excluded.img,note=excluded.note,sort=excluded.sort,active=excluded.active,updated=excluded.updated`)
-     .bind(id,name,cat,clean(b.img,300),clean(b.note,300),parseInt(b.sort)||0,b.active===false||b.active===0?0:1).run();return J({ok:true,id})}
+    const slug=slugify(clean(b.slug,100)||name);
+    if(await DB.prepare('SELECT 1 FROM products WHERE slug=? AND id<>?').bind(slug,id).first())return J({error:'رابط الصفحة مستخدم لمنتج ثاني، غيّره'},400);
+    await DB.prepare(`INSERT INTO products(id,name,cat,img,note,sort,active,slug,descr,kw,updated) VALUES(?,?,?,?,?,?,?,?,?,?,datetime('now'))
+     ON CONFLICT(id) DO UPDATE SET name=excluded.name,cat=excluded.cat,img=excluded.img,note=excluded.note,sort=excluded.sort,active=excluded.active,slug=excluded.slug,descr=excluded.descr,kw=excluded.kw,updated=excluded.updated`)
+     .bind(id,name,cat,clean(b.img,300),clean(b.note,300),parseInt(b.sort)||0,b.active===false||b.active===0?0:1,slug,String(b.descr??'').replace(/[\u0000-\u0008\u000b-\u001f]/g,' ').trim().slice(0,600),clean(b.kw,300)).run();return J({ok:true,id})}
    mt=p.match(/^\/api\/products\/([\w-]+)$/);
    if(mt&&m==='DELETE'){await DB.prepare('DELETE FROM products WHERE id=?').bind(mt[1]).run();return J({ok:true})}
    if(p==='/api/upload'&&m==='POST'){const type=req.headers.get('content-type')||'';if(!/^image\/(jpeg|png|webp)$/.test(type))return J({error:'الصورة لازم JPG أو PNG أو WebP'},400);

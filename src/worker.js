@@ -1,4 +1,5 @@
 // واجهة الموقع العامة: بيانات الموقع، استقبال الطلبات، الصور، والإحصائيات
+import {productPage,categoryPage,sitemap} from './pages.js';
 const J=(d,s=200,h={})=>new Response(JSON.stringify(d),{status:s,headers:{'content-type':'application/json; charset=utf-8',...h}});
 const clean=(v,n)=>String(v??'').replace(/[\u0000-\u001f]/g,' ').trim().slice(0,n);
 const DEF_NOTIFY=['hafezshmiet30@gmail.com'];
@@ -53,10 +54,17 @@ export default{
   const url=new URL(req.url),p=url.pathname;
   // الدومين الرسمي: أي عنوان ثاني (www أو workers.dev) يتحوّل له
   if(url.hostname!=='alolba.com'&&url.hostname!=='localhost'&&url.hostname!=='127.0.0.1'&&!p.startsWith('/api/')&&(req.method==='GET'||req.method==='HEAD'))return Response.redirect('https://alolba.com'+p+url.search,301);
+  if(req.method==='GET'||req.method==='HEAD'){
+   if(p==='/sitemap.xml')return sitemap(env);
+   const pm=p.match(/^\/(p|c)\/([^/]+)\/?$/);
+   if(pm){let sl;try{sl=decodeURIComponent(pm[2]).toLowerCase()}catch{sl=''}
+    const r=pm[1]==='p'?await productPage(env,sl):await categoryPage(env,sl);
+    if(r)return r;return new Response('',{status:302,headers:{location:'/'}})}
+  }
   try{
    if(p==='/api/site'&&req.method==='GET'){
     const [pr,rv,st]=await Promise.all([
-     env.DB.prepare('SELECT id,name,cat,img,note FROM products WHERE active=1 ORDER BY sort,rowid').all(),
+     env.DB.prepare('SELECT id,name,cat,img,note,slug FROM products WHERE active=1 ORDER BY sort,rowid').all(),
      env.DB.prepare('SELECT name,role,text,stars FROM reviews WHERE active=1 ORDER BY id DESC LIMIT 12').all(),
      getSettings(env)]);
     delete st.notifyEmails;

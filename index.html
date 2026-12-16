@@ -97,7 +97,7 @@ canvas.three{position:absolute;inset:0;width:100%;height:100%;display:block}
 .fav svg{width:22px;height:22px;fill:none;stroke:var(--wine);stroke-width:2}
 .fav[aria-pressed=true] svg{fill:var(--wine)}
 .cb{padding:14px 16px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.cb h3{font-size:18px}
+.cb h3{font-size:18px}.cb h3 a,.cb small a{color:inherit;text-decoration:none}.cb h3 a:hover{color:var(--wine,#7a1e2c)}
 .cb small{color:#8a8173}
 .add{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:0;background:var(--ink);color:var(--paper);font-weight:700;font-size:14px;cursor:pointer}
 .add.in{background:var(--wine)}
@@ -599,8 +599,9 @@ function buildCats(){cats=['الكل',...new Set(P.map(p=>p[2]))];
 document.getElementById('fcats').innerHTML=cats.slice(1).map(c=>`<li><a href="#products" data-c="${esc(c)}">${esc(c)}</a></li>`).join('');
 chips.innerHTML=cats.map((c,i)=>`<button class="chip" aria-pressed="${i==0}">${esc(c)}</button>`).join('')}
 buildCats();
+const slug=s=>String(s||'').trim().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'').toLowerCase().slice(0,80);
 let cur='الكل',shown=8;const STEP=8;
-const draw=()=>{const L=P.filter(p=>cur=='الكل'||p[2]==cur);document.getElementById('more').style.display=L.length>shown?'':'none';grid.innerHTML=L.slice(0,shown).map(p=>{const on=!!cart[p[0]];return `<div class="card" data-id="${p[0]}"><div class="ph"><img src="${src(p[0])}" alt="${esc(p[1])}" loading="lazy"><button class="fav" aria-pressed="${on}" aria-label="أضف ${esc(p[1])} للمفضلة"><svg><use href="#heart"/></svg></button></div><div class="cb"><div><h3>${esc(p[1])}</h3><small>${esc(p[2])}</small></div><button class="add ${on?'in':''}">${on?'✓ في قائمتك':'أضف'}</button></div></div>`}).join('')};
+const draw=()=>{const L=P.filter(p=>cur=='الكل'||p[2]==cur);document.getElementById('more').style.display=L.length>shown?'':'none';grid.innerHTML=L.slice(0,shown).map(p=>{const on=!!cart[p[0]];return `<div class="card" data-id="${p[0]}"><div class="ph"><img src="${src(p[0])}" alt="${esc(p[1])}" loading="lazy"><button class="fav" aria-pressed="${on}" aria-label="أضف ${esc(p[1])} للمفضلة"><svg><use href="#heart"/></svg></button></div><div class="cb"><div><h3><a href="/p/${encodeURIComponent(p[4]||slug(p[1]))}">${esc(p[1])}</a></h3><small><a href="/c/${encodeURIComponent(slug(p[2]))}">${esc(p[2])}</a></small></div><button class="add ${on?'in':''}">${on?'✓ في قائمتك':'أضف'}</button></div></div>`}).join('')};
 const setCat=c=>{cur=c;shown=STEP;chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.textContent==c));draw()};
 chips.onclick=e=>{const b=e.target.closest('.chip');if(b)setCat(b.textContent)};
 document.getElementById('fcats').onclick=e=>{const a=e.target.closest('a');if(a)setCat(a.dataset.c)};
@@ -700,7 +701,7 @@ function applySettings(st){if(!st)return;const R=document.documentElement.style;
  if(st.phone){const d=st.phone.replace(/\D/g,''),intl='+966'+d.replace(/^(966|0)/,'');document.querySelectorAll('a[href^="tel:"]').forEach(a=>{a.href='tel:'+intl;a.textContent=a.textContent.replace(/0\d{9}/,d)})}
  if(st.address){const li=[...document.querySelectorAll('footer li')].find(x=>x.textContent.trim()=='المملكة العربية السعودية');if(li)li.textContent=st.address}}
 fetch('/api/site').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;
- if(d.products&&d.products.length){P=d.products.map(p=>[p.id,p.name,p.cat,p.img]);for(const k of Object.keys(cart))if(!P.some(p=>p[0]==k))delete cart[k];buildCats();cur='الكل';draw();sync()}
+ if(d.products&&d.products.length){P=d.products.map(p=>[p.id,p.name,p.cat,p.img,p.slug]);for(const k of Object.keys(cart))if(!P.some(p=>p[0]==k))delete cart[k];buildCats();cur='الكل';draw();sync()}
  applySettings(d.settings);window.initTracking&&initTracking(d.settings);window.renderReviews&&renderReviews(d.reviews)}).catch(()=>{});
 // إحصائيات بسيطة بدون كوكيز
 function hit(k){try{navigator.sendBeacon('/api/hit',new Blob([JSON.stringify({k})],{type:'application/json'}))}catch(e){}}

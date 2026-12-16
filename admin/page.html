@@ -116,6 +116,11 @@ details summary{cursor:pointer;color:var(--mute);margin-top:10px}
  <label>اسم المنتج<input name="name" required></label>
  <div class="row2"><label>القسم<input name="cat" list="cats" required></label><label>الترتيب<input name="sort" type="number"></label></div>
  <datalist id="cats"></datalist>
+ <details class="seo" style="border:1px solid var(--line);border-radius:12px;padding:10px 12px"><summary style="cursor:pointer;color:var(--gold2)">صفحة المنتج في Google</summary>
+ <label>رابط الصفحة<input name="slug" dir="rtl" placeholder="يتولّد من الاسم تلقائيًا"><small style="color:var(--mute)" id="slugv"></small></label>
+ <label>الوصف (يظهر في الصفحة ونتائج البحث)<textarea name="descr" rows="4" maxlength="600" placeholder="مثال: أكواب ورقية مطبوعة بشعارك للمقاهي، مقاسات 8 و12 أونص..."></textarea></label>
+ <label>كلمات البحث (افصل بفاصلة)<input name="kw" placeholder="طباعة أكواب، أكواب ورقية بشعار، أكواب قهوة مطبوعة"></label>
+ </details>
  <label>ملاحظة داخلية (اختياري)<input name="note"></label>
  <label style="display:flex;gap:8px;align-items:center;color:var(--txt)"><input type="checkbox" name="active" style="width:18px;min-height:18px"> ظاهر في الموقع</label>
  <div class="bar" style="margin:0"><button class="btn" value="save">حفظ</button><button class="btn g" value="cancel" formnovalidate>إلغاء</button><button class="btn d" value="del" id="pdel" formnovalidate style="margin-inline-start:auto">حذف</button></div>
@@ -163,12 +168,14 @@ async function loadProds(){PRODS=await api('products');const cats=[...new Set(PR
 function drawProds(){const c=$('#pcat').value;const L=PRODS.filter(p=>!c||p.cat==c);$('#prods').innerHTML=L.length?L.map(p=>`<div class="pc${p.active?'':' off'}" data-id="${esc(p.id)}"><img src="${esc(img(p.img))}" alt="" loading="lazy"><div><b>${esc(p.name)}</b><span>${esc(p.cat)}${p.active?'':' · مخفي'}</span></div></div>`).join(''):'<div class="empty">لا توجد منتجات.</div>'}
 $('#pcat').onchange=drawProds;
 const pf=$('#pf');
-function openP(p){PE=p;PIMG=p?p.img:'';$('#pdt').textContent=p?'تعديل منتج':'منتج جديد';pf.name.value=p?.name||'';pf.cat.value=p?.cat||$('#pcat').value||'';pf.sort.value=p?.sort??(PRODS.length*10);pf.note.value=p?.note||'';pf.active.checked=p?!!p.active:true;$('#pim').src=img(PIMG)||'data:,';$('#pdel').style.display=p?'':'none';$('#pd').showModal()}
+const slugify=s=>String(s||'').trim().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-+|-+$/g,'').toLowerCase().slice(0,80);
+function slugV(){const v=slugify(pf.slug.value||pf.name.value);$('#slugv').textContent=v?'alolba.com/p/'+v:''}
+function openP(p){PE=p;PIMG=p?p.img:'';$('#pdt').textContent=p?'تعديل منتج':'منتج جديد';pf.name.value=p?.name||'';pf.cat.value=p?.cat||$('#pcat').value||'';pf.sort.value=p?.sort??(PRODS.length*10);pf.note.value=p?.note||'';pf.slug.value=p?.slug||'';pf.descr.value=p?.descr||'';pf.kw.value=p?.kw||'';slugV();pf.active.checked=p?!!p.active:true;$('#pim').src=img(PIMG)||'data:,';$('#pdel').style.display=p?'':'none';$('#pd').showModal()}
 $('#padd').onclick=()=>openP(null);$('#prods').onclick=e=>{const c=e.target.closest('.pc');if(c)openP(PRODS.find(p=>p.id==c.dataset.id))};
 async function shrink(file){const bm=await createImageBitmap(file),k=Math.min(1,900/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return new Promise(r=>c.toBlob(r,'image/jpeg',.86))}
 $('#pfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const b=await shrink(f);const j=await api('upload',{method:'POST',body:b,headers:{'content-type':'image/jpeg'}});PIMG=j.url;$('#pim').src=img(PIMG);toast('تم رفع الصورة')}catch(err){toast(err.message)}e.target.value=''};
 $('#pd').onclose=async()=>{const v=$('#pd').returnValue;try{
- if(v=='save'){if(!pf.name.value.trim()||!pf.cat.value.trim())return toast('الاسم والقسم مطلوبين');await api('products',{method:'POST',body:JSON.stringify({id:PE?.id,name:pf.name.value,cat:pf.cat.value,sort:pf.sort.value,note:pf.note.value,active:pf.active.checked,img:PIMG})});toast('تم الحفظ، يظهر في الموقع خلال دقيقة');loadProds()}
+ if(v=='save'){if(!pf.name.value.trim()||!pf.cat.value.trim())return toast('الاسم والقسم مطلوبين');await api('products',{method:'POST',body:JSON.stringify({id:PE?.id,name:pf.name.value,cat:pf.cat.value,sort:pf.sort.value,note:pf.note.value,slug:pf.slug.value,descr:pf.descr.value,kw:pf.kw.value,active:pf.active.checked,img:PIMG})});toast('تم الحفظ، يظهر في الموقع خلال دقيقة');loadProds()}
  if(v=='del'&&PE&&confirm('حذف «'+PE.name+'» نهائيًا؟ (للإخفاء المؤقت ألغِ «ظاهر في الموقع» بدل الحذف)')){await api('products/'+PE.id,{method:'DELETE'});toast('تم الحذف');loadProds()}}catch(err){toast(err.message)}};
 // ===== الآراء
 let REVS=[],RE=null;const rf=$('#rf');
@@ -208,6 +215,7 @@ async function loadStats(){const s=await api('stats?days='+SD);const sum=k=>s.ro
  $('#stab').innerHTML='<tr><th>اليوم</th><th>زيارات</th><th>طلبات</th><th>واتساب</th><th>اتصال</th></tr>'+days.slice().reverse().filter(d=>by[d]).map(d=>`<tr><td>${d}</td><td>${by[d].view||0}</td><td>${by[d].lead||0}</td><td>${by[d].wa||0}</td><td>${by[d].call||0}</td></tr>`).join('')}
 // ===== بدء
 api('me').then(m=>{$('#me').textContent=m.email;SITE=m.site||'';$('#siteL').href=SITE;loadLeads()}).catch(e=>toast(e.message));
+pf.name.addEventListener('input',slugV);pf.slug.addEventListener('input',slugV);
 </script>
 </body>
 </html>
