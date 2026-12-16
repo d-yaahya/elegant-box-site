@@ -8,7 +8,7 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ink:#15171d;--ink2:#1d2028;--paper:#f4eee3;--paper2:#ebe2d2;--gold:#c9a45c;--gold2:#e2c387;--wine:#7a1e2c;--txt:#f4eee3;--mute:#b9b2a5}
@@ -561,7 +561,7 @@ let P=[
  ['cards-b','كروت شخصية فاخرة','مطبوعات'],['cards-e','كروت بطباعة بارزة','مطبوعات'],['cards-h','كروت بطباعة متدرجة','مطبوعات'],['sticker-b','ستيكر بقص خاص','مطبوعات'],['sticker-h','ستيكرات دائرية','مطبوعات'],['sticker-d','ملصقات عبوات','مطبوعات']
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const src=id=>{const p=P.find(x=>x[0]==id);return p&&p[3]||`img/p/${id}.jpg`};
+const src=id=>{const p=P.find(x=>x[0]==id);return (p&&p[3]||`img/p/${id}.webp`).replace(/^(img\/p\/[\w-]+)\.jpg$/,'$1.webp')};
 let cart={};try{cart=JSON.parse(localStorage.getItem('elbox-cart')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('elbox-cart',JSON.stringify(cart))}catch(e){}};
 let cats;
@@ -617,7 +617,7 @@ document.getElementById('fwa').onclick=e=>{e.currentTarget.href=waUrl(msg(fv('fn
 let tsId=null;
 function tsInit(){if(tsId!==null||!window.turnstile)return;tsId=turnstile.render('#ts',{sitekey:SITEKEY,language:'ar',theme:'dark',size:'flexible'})}
 const SITEKEY='0x4AAAAAAGxirNfFMWcvyT7J';
-new IntersectionObserver((es,o)=>{if(es.some(x=>x.isIntersecting)){const go=()=>window.turnstile?tsInit():setTimeout(go,300);go();o.disconnect()}},{rootMargin:'400px'}).observe(F);
+new IntersectionObserver((es,o)=>{if(es.some(x=>x.isIntersecting)){if(!document.getElementById('tsjs')){const sc=document.createElement('script');sc.id='tsjs';sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';sc.async=true;document.head.append(sc)}const go=()=>window.turnstile?tsInit():setTimeout(go,300);go();o.disconnect()}},{rootMargin:'400px'}).observe(F);
 F.onsubmit=async e=>{e.preventDefault();fmsg.className='fmsg';fmsg.textContent='';
  const name=fv('fn'),phone=fv('fp'),notes=fv('fm');
  if(phone.replace(/\D/g,'').length<9){fmsg.className='fmsg err';fmsg.textContent='اكتب رقم جوال صحيح عشان نقدر نتواصل معك.';return}
@@ -703,13 +703,13 @@ function stage(canvas,fov,keep){
 }
 const A=stage(document.getElementById('cupCanvas'),32);A.c.position.set(0,0,9);
 const cup=new THREE.Group(),H=2.6,RT=1,RB=.74;
-cup.add(new THREE.Mesh(new THREE.CylinderGeometry(RT,RB,H,128,1,true),new THREE.MeshStandardMaterial({map:tex('tex/cup.jpg'),roughness:.5,envMapIntensity:.6})));
+cup.add(new THREE.Mesh(new THREE.CylinderGeometry(RT,RB,H,128,1,true),new THREE.MeshStandardMaterial({map:tex('tex/cup.webp'),roughness:.5,envMapIntensity:.6})));
 cup.add(new THREE.Mesh(new THREE.CylinderGeometry(RT*.985,RB*.985,H,96,1,true),new THREE.MeshStandardMaterial({color:0xf3efe8,side:THREE.BackSide,roughness:.8})));
 const rim=new THREE.Mesh(new THREE.TorusGeometry(RT,.04,16,128),new THREE.MeshStandardMaterial({color:0xf6f3ee,roughness:.45}));rim.rotation.x=Math.PI/2;rim.position.y=H/2;cup.add(rim);
 const bot=new THREE.Mesh(new THREE.CircleGeometry(RB*.985,64),new THREE.MeshStandardMaterial({color:0xe9e4dc}));bot.rotation.x=-Math.PI/2;bot.position.y=-H/2+.12;cup.add(bot);
 A.s.add(cup);
 
-const CW=2048,CH=1079,designs=[{n:'بهوية عميل',rim:0xf6f3ee}],dTex=[tex('tex/cup.jpg')];
+const CW=2048,CH=1079,designs=[{n:'بهوية عميل',rim:0xf6f3ee}],dTex=[tex('tex/cup.webp')];
 [['كرافت طبيعي','kraft',0xc29a6a],['هوية العلبة الأنيقة','black',0x17171a],['أبيض كلاسيك','white',0xf6f3ee]].forEach(([n,k,rimc])=>{const cv=document.createElement('canvas');cv.width=CW;cv.height=CH;const t=new THREE.CanvasTexture(cv);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;designs.push({n,k,rim:rimc,cv,t});dTex.push(t)});
 const cupLogo=new Image();cupLogo.onload=()=>paintCups();cupLogo.src='/brand/logo-stacked-gold.svg';
 function paintCups(){designs.filter(d=>d.cv).forEach(d=>{const g=d.cv.getContext('2d'),k=d.k;let ink;

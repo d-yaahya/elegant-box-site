@@ -302,7 +302,7 @@ const specs=()=>{const P=PRODS[S.prod];const a=[`المنتج: ${P.name}`,`لو�
 const dlg=$('#dlg');let shotBlob=null,tsId=null;
 const waText=(id)=>{let t='السلام عليكم، صممت منتجي في استوديو العلبة الأنيقة وأبغى تسعيرة:\n'+specs().map(x=>'• '+x).join('\n');const n=$('#fn').value.trim(),q=$('#fq').value.trim();if(n)t+=`\nالاسم: ${n}`;if(q)t+=`\nالكمية: ${q}`;if(id)t+=`\nرقم الطلب: ${id}`;else t+='\n\nبرسل لكم صورة التصميم والشعار هنا.';return t};
 const waUrl=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
-function openSend(){const c=snapshot();$('#shot').src=c.toDataURL('image/jpeg',.85);c.toBlob(b=>shotBlob=b,'image/jpeg',.88);$('#specs').textContent=specs().join(' · ');dlg.classList.remove('sent');$('#fmsg').textContent='';dlg.showModal();
+function openSend(){if(!document.getElementById('tsjs')){const sc=document.createElement('script');sc.id='tsjs';sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';sc.async=true;document.head.append(sc)}const c=snapshot();$('#shot').src=c.toDataURL('image/jpeg',.85);c.toBlob(b=>shotBlob=b,'image/jpeg',.88);$('#specs').textContent=specs().join(' · ');dlg.classList.remove('sent');$('#fmsg').textContent='';dlg.showModal();
  const go=()=>{if(window.turnstile){if(tsId===null)tsId=turnstile.render('#ts',{sitekey:SITEKEY,language:'ar',theme:'dark',size:'flexible'});else turnstile.reset(tsId)}else setTimeout(go,300)};go()}
 $('#send').onclick=openSend;$('#sendTop').onclick=openSend;
 $('#waNow').onclick=e=>{e.currentTarget.href=waUrl(waText());hit('wa')};
