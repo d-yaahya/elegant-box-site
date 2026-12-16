@@ -56,10 +56,11 @@ export async function handleAuth(req,env,url){
  const ip=req.headers.get('cf-connecting-ip')||'x';
  if(p==='/auth/send'){
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return J({error:'اكتب إيميل صحيح'},400);
-  if(await bump(env,'auth/ip/'+ip,900)>15)return J({error:'محاولات كثيرة، جرّب بعد ربع ساعة'},429);
+  if(+(await env.MEDIA.get('auth/ip2/'+ip)||0)>=15)return J({error:'محاولات كثيرة، جرّب بعد ربع ساعة'},429);
   // نفس الرد دائمًا عشان ما ينعرف أي إيميل مسموح
   if(!admins(env).includes(email))return J({ok:true});
-  if(await bump(env,'auth/n/'+await sha(email),900)>5)return J({error:'محاولات كثيرة، جرّب بعد ربع ساعة'},429);
+  const nk='auth/n2/'+await sha(email);
+  if(+(await env.MEDIA.get(nk)||0)>=5)return J({error:'محاولات كثيرة، جرّب بعد ربع ساعة'},429);
   const code=String(crypto.getRandomValues(new Uint32Array(1))[0]%1e6).padStart(6,'0');
   await env.MEDIA.put('auth/c/'+await sha(email),JSON.stringify({h:await sha(code+email),t:0}),{expirationTtl:600});
   if(env.DEV_NO_AUTH==='1'&&url.hostname==='localhost'){console.log('DEV CODE',email,code);return J({ok:true})}
@@ -67,6 +68,8 @@ export async function handleAuth(req,env,url){
   const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{authorization:`Bearer ${env.RESEND_KEY}`,'content-type':'application/json'},
    body:JSON.stringify({from:env.MAIL_FROM||'العلبة الأنيقة <login@alolba.com>',to:[email],subject:`كود الدخول: ${code}`,html:mailHtml(code,env.SITE_URL||'https://alolba.com')})});
   if(!r.ok){console.log('resend',r.status,await r.text());return J({error:'تعذّر إرسال الإيميل، جرّب بعد شوي'},502)}
+  // نحسب بس الإرسال الناجح
+  await bump(env,nk,900);await bump(env,'auth/ip2/'+ip,900);
   return J({ok:true});
  }
  if(p==='/auth/verify'){
