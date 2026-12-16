@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>الدخول — العلبة الأنيقة</title>
+<link rel="icon" href="https://alolba.com/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#121115;--txt:#f4eee3;--mute:#a9a296;--gold:#c9a45c;--gold2:#e9d3a0;--bad:#e0675a}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;display:grid;place-items:center;padding:20px;color:var(--txt);font:16px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;
+ background:radial-gradient(60% 50% at 85% 0%,#4a0f1a55,transparent 70%),radial-gradient(50% 45% at 10% 100%,#c9a45c22,transparent 70%),var(--ink);overflow:hidden}
+.card{position:relative;width:100%;max-width:420px;padding:40px 32px 32px;border-radius:24px;background:linear-gradient(180deg,#1b1a1fcc,#141317ee);
+ border:1px solid #c9a45c33;box-shadow:0 40px 80px #0008,inset 0 1px 0 #ffffff0d;backdrop-filter:blur(12px);animation:in .8s cubic-bezier(.2,.8,.2,1) both}
+.card::before{content:"";position:absolute;inset:0 24px auto;height:2px;background:linear-gradient(90deg,transparent,#f2d79b,transparent);border-radius:2px}
+@keyframes in{from{opacity:0;transform:translateY(24px) scale(.98)}}
+.logo{display:block;height:84px;margin:0 auto 18px}
+h1{font:700 24px "Reem Kufi",sans-serif;text-align:center;margin:0 0 6px;background:linear-gradient(90deg,#c9a45c,#f3dca3,#c9a45c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;color:var(--mute);margin:0 0 26px;font-size:15px}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:8px}
+input{width:100%;font:inherit;color:var(--txt);background:#0d0c0f;border:1px solid #3a3326;border-radius:14px;padding:14px 16px;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 4px #c9a45c22}
+#email{direction:ltr;text-align:left}
+.otp{display:flex;gap:8px;justify-content:center;direction:ltr}
+.otp input{width:48px;height:58px;padding:0;text-align:center;font:700 26px "IBM Plex Sans Arabic";color:var(--gold2)}
+button{width:100%;margin-top:18px;border:0;border-radius:14px;padding:14px;font:700 16px "IBM Plex Sans Arabic";cursor:pointer;color:#1b1407;
+ background:linear-gradient(90deg,#b08a45,#f2d79b,#c9a45c);background-size:200% 100%;transition:background-position .5s,transform .15s,opacity .2s}
+button:hover{background-position:100% 0}button:active{transform:scale(.98)}button:disabled{opacity:.6;cursor:wait}
+.link{background:none;color:var(--mute);font:500 14px "IBM Plex Sans Arabic";margin-top:12px;padding:6px}
+.link:hover{color:var(--gold2)}
+.msg{min-height:24px;margin-top:14px;text-align:center;font-size:14px;color:var(--bad)}
+.msg.ok{color:#8fd3a8}
+.step{animation:in .5s both}
+.hide{display:none}
+.to{color:var(--gold2);direction:ltr;unicode-bidi:isolate}
+@media(max-width:400px){.card{padding:32px 20px 24px}.otp input{width:42px;height:52px}}
+</style>
+</head>
+<body>
+<main class="card">
+ <img class="logo" src="https://alolba.com/brand/logo-stacked-gold.svg" alt="العلبة الأنيقة">
+ <h1>لوحة التحكم</h1>
+ <section id="s1" class="step">
+  <p class="sub">اكتب إيميلك ونرسل لك كود الدخول</p>
+  <form id="f1"><label for="email">الإيميل</label><input id="email" type="email" autocomplete="email" required placeholder="name@example.com" autofocus>
+  <button id="b1">أرسل الكود</button></form>
+ </section>
+ <section id="s2" class="step hide">
+  <p class="sub">أرسلنا كود من 6 أرقام إلى <span class="to" id="to"></span></p>
+  <form id="f2"><div class="otp" id="otp"></div><button id="b2">دخول</button></form>
+  <button class="link" id="back" type="button">تغيير الإيميل أو إعادة الإرسال</button>
+ </section>
+ <div class="msg" id="msg" role="status"></div>
+</main>
+<script>
+const $=s=>document.querySelector(s),msg=(t,ok)=>{$('#msg').textContent=t||'';$('#msg').className='msg'+(ok?' ok':'')};
+const post=async(p,b)=>{const r=await fetch(p,{method:'POST',headers:{'content-type':'application/json','x-req':'1'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'صار خطأ، جرّب مرة ثانية');return j};
+const otp=$('#otp');for(let i=0;i<6;i++){const x=document.createElement('input');x.inputMode='numeric';x.maxLength=6;x.autocomplete=i?'off':'one-time-code';x.setAttribute('aria-label','رقم '+(i+1));otp.append(x)}
+const boxes=[...otp.children],code=()=>boxes.map(b=>b.value).join('');
+boxes.forEach((b,i)=>{
+ b.oninput=()=>{const v=b.value.replace(/\D/g,'');if(v.length>1){v.slice(0,6).split('').forEach((c,j)=>{if(boxes[i+j])boxes[i+j].value=c});(boxes[Math.min(5,i+v.length)]).focus()}else{b.value=v;if(v&&boxes[i+1])boxes[i+1].focus()}
+  if(code().length===6)$('#f2').requestSubmit()};
+ b.onkeydown=e=>{if(e.key==='Backspace'&&!b.value&&boxes[i-1]){boxes[i-1].focus();boxes[i-1].value=''}};
+});
+let email='';
+$('#f1').onsubmit=async e=>{e.preventDefault();msg('');email=$('#email').value.trim().toLowerCase();$('#b1').disabled=true;$('#b1').textContent='جارٍ الإرسال…';
+ try{await post('/auth/send',{email});$('#to').textContent=email;$('#s1').classList.add('hide');$('#s2').classList.remove('hide');boxes.forEach(b=>b.value='');boxes[0].focus();msg('إذا الإيميل مسموح له بالدخول، بيوصلك الكود خلال دقيقة.',true)}
+ catch(err){msg(err.message)}finally{$('#b1').disabled=false;$('#b1').textContent='أرسل الكود'}};
+$('#f2').onsubmit=async e=>{e.preventDefault();if(code().length<6)return msg('اكتب الكود كامل');$('#b2').disabled=true;msg('');
+ try{await post('/auth/verify',{email,code:code()});msg('أهلًا فيك ✓',true);location.replace('/')}
+ catch(err){msg(err.message);boxes.forEach(b=>b.value='');boxes[0].focus()}finally{$('#b2').disabled=false}};
+$('#back').onclick=()=>{$('#s2').classList.add('hide');$('#s1').classList.remove('hide');msg('');$('#email').focus()};
+</script>
+</body>
+</html>

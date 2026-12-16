@@ -1,5 +1,7 @@
-// لوحة تحكم العلبة الأنيقة: محمية بـ Cloudflare Access، وتتحقق من التوكن بنفسها كطبقة ثانية
+// لوحة تحكم العلبة الأنيقة: الدخول بكود على الإيميل (auth.js)، أو عبر Cloudflare Access على رابط workers.dev
 import PAGE from './page.html';
+import LOGIN from './login.html';
+import {session,handleAuth} from './auth.js';
 const J=(d,s=200)=>new Response(JSON.stringify(d),{status:s,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}});
 const clean=(v,n)=>String(v??'').replace(/[\u0000-\u0008\u000b-\u001f]/g,' ').trim().slice(0,n);
 const b64u=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4)),c=>c.charCodeAt(0));
@@ -21,8 +23,11 @@ const COLOR_KEYS=['gold','gold2','ink','ink2','paper','wine'];
 export default{
  async fetch(req,env){
   const url=new URL(req.url),p=url.pathname,m=req.method;
-  const who=env.DEV_NO_AUTH==='1'&&new URL(req.url).hostname==='localhost'?'dev@local':await verifyAccess(req,env).catch(()=>null);
-  if(!who)return new Response('غير مصرح',{status:403,headers:{'content-type':'text/plain; charset=utf-8'}});
+  if(p.startsWith('/auth/')){const r=await handleAuth(req,env,url);if(r)return r}
+  const who=await session(req,env)||await verifyAccess(req,env).catch(()=>null);
+  if(!who){
+   if(p==='/'||p==='/index.html')return new Response(LOGIN,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-frame-options':'DENY'}});
+   return J({error:'سجّل دخولك من جديد'},401)}
   if(p==='/'||p==='/index.html')return new Response(PAGE,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-frame-options':'DENY'}});
   if(!p.startsWith('/api/'))return new Response('not found',{status:404});
   if(m!=='GET'&&req.headers.get('x-req')!=='1')return J({error:'csrf'},403);
