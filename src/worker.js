@@ -1,5 +1,5 @@
 // واجهة الموقع العامة: بيانات الموقع، استقبال الطلبات، الصور، والإحصائيات
-import {productPage,categoryPage,sitemap} from './pages.js';
+import {productPage,categoryPage,sitemap,infoPage,INFO_PATHS} from './pages.js';
 const J=(d,s=200,h={})=>new Response(JSON.stringify(d),{status:s,headers:{'content-type':'application/json; charset=utf-8',...h}});
 const clean=(v,n)=>String(v??'').replace(/[\u0000-\u001f]/g,' ').trim().slice(0,n);
 const DEF_NOTIFY=['hafezshmiet30@gmail.com'];
@@ -56,6 +56,7 @@ export default{
   if(url.hostname!=='alolba.com'&&url.hostname!=='localhost'&&url.hostname!=='127.0.0.1'&&!p.startsWith('/api/')&&(req.method==='GET'||req.method==='HEAD'))return Response.redirect('https://alolba.com'+p+url.search,301);
   if(req.method==='GET'||req.method==='HEAD'){
    if(p==='/sitemap.xml')return sitemap(env);
+   const ik=p.replace(/^\/|\/$/g,'');if(INFO_PATHS.includes(ik))return infoPage(env,ik);
    const pm=p.match(/^\/(p|c)\/([^/]+)\/?$/);
    if(pm){let sl;try{sl=decodeURIComponent(pm[2]).toLowerCase()}catch{sl=''}
     const r=pm[1]==='p'?await productPage(env,sl):await categoryPage(env,sl);

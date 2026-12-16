@@ -41,7 +41,9 @@ section{padding:36px 0;border-top:1px solid var(--line)}
 .card{display:block;text-decoration:none;background:var(--ink2);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .3s,border-color .3s}.card:hover{transform:translateY(-4px);border-color:var(--gold)}
 .card .ph{aspect-ratio:1;background:#e2d3bb}.card .ph img{width:100%;height:100%;object-fit:cover}.card span{display:block;padding:12px 14px;font-weight:700}
 .cats{display:flex;flex-wrap:wrap;gap:8px}.cats a{border:1px solid var(--line);border-radius:999px;padding:8px 16px;text-decoration:none;font-size:15px}.cats a:hover,.cats a.on{border-color:var(--gold);color:var(--gold2)}
-footer{border-top:1px solid var(--line);padding:30px 0 100px;color:var(--mute);font-size:14px;text-align:center}
+footer{border-top:1px solid var(--line);padding:30px 0 100px;color:var(--mute);font-size:14px;text-align:center}.flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;margin-bottom:12px}.flinks a{text-decoration:none}.flinks a:hover{color:var(--gold2)}
+.doc{max-width:780px;padding-bottom:20px}.doc h2{margin-top:30px}.doc p,.doc li{color:#ddd5c6}.doc ul{padding-inline-start:22px}.doc .upd{color:var(--mute);font-size:14px}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}.cgrid a,.cgrid div{display:block;text-decoration:none;background:var(--ink2);border:1px solid var(--line);border-radius:18px;padding:20px}.cgrid b{display:block;color:var(--gold2);font-size:18px;margin-bottom:4px}@media(max-width:860px){.cgrid{grid-template-columns:1fr}}
 .dock{position:fixed;inset-inline:0;bottom:0;z-index:6;display:none;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#121115f2;border-top:1px solid var(--line)}.dock .btn{flex:1}
 @media(max-width:860px){.hero{grid-template-columns:1fr;gap:20px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.steps{grid-template-columns:1fr 1fr}.dock{display:flex}header .hc{display:none}}`;
 
@@ -70,7 +72,7 @@ function shell({title,desc,path,img,ld,body,st}){
 <!-- End Google Tag Manager (noscript) -->
 <header><div class="w"><a href="/"><img src="/brand/logo-gold.svg" alt="العلبة الأنيقة"></a><div style="display:flex;gap:8px"><a class="btn ghost hc" href="tel:${ph}" data-hit="call">${ICON_TEL} اتصل الآن</a><a class="btn wa" href="https://wa.me/${wa}" data-hit="wa">${ICON_WA} واتساب</a></div></div></header>
 <main class="w">${body}</main>
-<footer><div class="w">العلبة الأنيقة · مطبعة تغليف ومطبوعات فاخرة · <a href="tel:${ph}" dir="ltr">${esc(st.phone||'0548306314')}</a> · <a href="/">alolba.com</a></div></footer>
+<footer><div class="w"><nav class="flinks"><a href="/about">من نحن</a><a href="/contact">تواصل معنا</a><a href="/terms">شروط الطلب</a><a href="/privacy">سياسة الخصوصية</a></nav>العلبة الأنيقة · مطبعة تغليف ومطبوعات فاخرة · <a href="tel:${ph}" dir="ltr">${esc(st.phone||'0548306314')}</a> · <a href="/">alolba.com</a></div></footer>
 <div class="dock"><a class="btn gold" href="tel:${ph}" data-hit="call">${ICON_TEL} اتصل الآن</a><a class="btn wa" href="https://wa.me/${wa}" data-hit="wa">${ICON_WA} واتساب</a></div>
 <script>
 document.addEventListener('click',e=>{const a=e.target.closest('[data-hit]');if(a)navigator.sendBeacon&&navigator.sendBeacon('/api/hit',new Blob([JSON.stringify({k:a.dataset.hit})],{type:'application/json'}));
@@ -134,6 +136,47 @@ ${steps}`;
 export async function sitemap(env){
  const {P}=await load(env);const cats=[...new Set(P.map(p=>p.cat))];
  const u=(l,pr,f)=>`<url><loc>${SITE}${encodeURI(l)}</loc><changefreq>${f}</changefreq><priority>${pr}</priority></url>`;
- const x=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[u('/','1.0','weekly'),u('/design','0.7','monthly'),...cats.map(c=>u('/c/'+slugify(c),'0.8','weekly')),...P.map(p=>u('/p/'+p.slug,'0.8','monthly'))].join('\n')}\n</urlset>\n`;
+ const x=`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[u('/','1.0','weekly'),u('/design','0.7','monthly'),u('/about','0.5','yearly'),u('/contact','0.5','yearly'),u('/terms','0.3','yearly'),u('/privacy','0.3','yearly'),...cats.map(c=>u('/c/'+slugify(c),'0.8','weekly')),...P.map(p=>u('/p/'+p.slug,'0.8','monthly'))].join('\n')}\n</urlset>\n`;
  return new Response(x,{headers:{'content-type':'application/xml; charset=utf-8','cache-control':'public, max-age=3600'}});
+}
+
+// صفحات الثقة: من نحن، تواصل، الشروط، الخصوصية
+const UPD='17 ديسمبر 2026';
+const INFO={
+ about:{t:'من نحن | العلبة الأنيقة - مطبعة تغليف ومطبوعات فاخرة',h:'من نحن',d:'العلبة الأنيقة مطبعة سعودية متخصصة في طباعة التغليف والمطبوعات الفاخرة بهوية مشروعك: أكواب ورقية، علب هدايا، علب مطاعم وحلويات، أكياس، كروت وستيكرات.',
+  b:st=>`<p class="lead">العلبة الأنيقة مطبعة سعودية متخصصة في طباعة التغليف والمطبوعات بهوية مشروعك. نؤمن إن التغليف هو أول شي يلمسه عميلك، وإن التفاصيل الصغيرة هي اللي تصنع الانطباع الكبير.</p>
+<h2>وش نطبع؟</h2><div class="cgrid">${Object.entries(CATS).map(([k,v])=>`<a href="/c/${encodeURIComponent(slugify(k))}"><b>${esc(k)}</b>${esc(v.t)}</a>`).join('')}</div>
+<h2>ليش العلبة الأنيقة؟</h2><ul class="feat"><li>نجهز لك التصميم بشعارك ونرسله لك تعتمده قبل الطباعة</li><li>خامات آمنة للأطعمة وورق مقوّى فاخر</li><li>تشطيبات مميزة: طباعة ذهبية وبارزة وقص خاص</li><li>نراجع جودة كل طلب قبل التسليم</li><li>نخدم المقاهي والمطاعم والمتاجر والشركات في جميع مناطق المملكة</li></ul>
+<h2>جرّب قبل ما تطلب</h2><p>في <a href="/design">استوديو التصميم</a> ترفع شعارك وتشوفه على الأكواب والعلب بشكل ثلاثي الأبعاد قبل الطباعة.</p>`},
+ contact:{t:'تواصل معنا | العلبة الأنيقة',h:'تواصل معنا',d:'تواصل مع مطبعة العلبة الأنيقة عبر الاتصال أو الواتساب لطلب تسعيرة لطباعة الأكواب والعلب والأكياس والمطبوعات بشعارك.',
+  b:st=>{const ph=tel(st.phone),wa=tel(st.whatsapp||st.phone).slice(1);return `<p class="lead">يسعدنا نسمع عن مشروعك. اتصل أو راسلنا واتساب، واذكر المنتج والكمية، ونرجع لك بعرض السعر.</p>
+<div class="cgrid"><a href="tel:${ph}" data-hit="call"><b>اتصال</b><span dir="ltr">${esc(st.phone||'0548306314')}</span></a><a href="https://wa.me/${wa}" data-hit="wa"><b>واتساب</b><span dir="ltr">${esc(st.whatsapp||st.phone||'0548306314')}</span></a><div><b>الموقع</b>${esc(st.address||'المملكة العربية السعودية')}</div></div>
+<h2>أو أرسل طلب تسعيرة</h2><p>اختر منتجاتك من <a href="/#products">الصفحة الرئيسية</a> وعبّ النموذج، ويوصلنا طلبك مباشرة.</p><a class="btn gold" href="/#join">اطلب تسعيرة</a>`}},
+ terms:{t:'شروط الطلب والاستخدام | العلبة الأنيقة',h:'شروط الطلب والاستخدام',d:'شروط الطلب والاستخدام في موقع مطبعة العلبة الأنيقة: الطلبات، اعتماد التصميم، حقوق الشعارات، والتسليم.',
+  b:()=>`<p class="upd">آخر تحديث: ${UPD}</p><p>باستخدامك موقع alolba.com أو إرسال طلب لنا، فأنت توافق على الشروط التالية.</p>
+<h2>1. الطلبات وعروض الأسعار</h2><ul><li>إرسال النموذج أو التصميم من الموقع هو <b>طلب تسعيرة</b> وليس طلب شراء ملزم.</li><li>نتواصل معك لتأكيد التفاصيل (المنتج، المقاس، الكمية، الخامة) ونرسل لك عرض السعر.</li><li>يصير الطلب مؤكدًا بعد موافقتك على عرض السعر وعلى شروط الدفع والتسليم المذكورة فيه.</li></ul>
+<h2>2. اعتماد التصميم</h2><ul><li>نرسل لك نموذج التصميم النهائي قبل الطباعة، ولا نبدأ الإنتاج إلا بعد اعتمادك.</li><li>بعد الاعتماد تكون مسؤولًا عن صحة النصوص والأرقام والألوان الظاهرة في التصميم.</li><li>المعاينة ثلاثية الأبعاد في استوديو التصميم للتوضيح فقط، وقد تختلف الألوان قليلًا حسب الشاشة ونوع الخامة.</li></ul>
+<h2>3. الشعارات وحقوق الملكية</h2><ul><li>ترفع لنا فقط الشعارات والتصاميم اللي تملكها أو مصرّح لك باستخدامها.</li><li>تبقى ملكية شعارك وعلامتك التجارية لك، ونستخدمها فقط لتنفيذ طلبك.</li><li>يحق لنا رفض أي طلب فيه محتوى مخالف للأنظمة أو يتعدى على حقوق الآخرين.</li></ul>
+<h2>4. الإنتاج والتسليم</h2><ul><li>مدة الإنتاج والتسليم تُحدد في عرض السعر حسب المنتج والكمية.</li><li>المنتجات المطبوعة بشعارك مصنوعة خصيصًا لك، لذلك لا يمكن إرجاعها إلا إذا كان فيها عيب تصنيع أو اختلاف عن التصميم المعتمد.</li><li>لأي ملاحظة على الطلب تواصل معنا خلال 3 أيام من الاستلام، ونعالجها معك.</li></ul>
+<h2>5. استخدام الموقع</h2><ul><li>المحتوى والتصاميم والصور في الموقع ملك للعلبة الأنيقة أو مستخدمة بترخيص، ولا يجوز نسخها لأغراض تجارية.</li><li>تخضع هذه الشروط لأنظمة المملكة العربية السعودية.</li></ul>
+<h2>6. التواصل</h2><p>لأي استفسار عن هذه الشروط: <a href="/contact">تواصل معنا</a>.</p>`},
+ privacy:{t:'سياسة الخصوصية | العلبة الأنيقة',h:'سياسة الخصوصية',d:'سياسة الخصوصية لموقع مطبعة العلبة الأنيقة: البيانات التي نجمعها، سبب جمعها، وكيف نحميها وفق نظام حماية البيانات الشخصية في المملكة.',
+  b:()=>`<p class="upd">آخر تحديث: ${UPD}</p><p>نحترم خصوصيتك. توضح هذه السياسة البيانات اللي نجمعها في موقع alolba.com وكيف نستخدمها ونحميها، وذلك وفق نظام حماية البيانات الشخصية في المملكة العربية السعودية.</p>
+<h2>1. البيانات اللي نجمعها</h2><ul><li><b>بيانات الطلب:</b> الاسم ورقم الجوال والملاحظات والمنتجات اللي تختارها، لما ترسل نموذج طلب التسعيرة.</li><li><b>ملفات التصميم:</b> الشعار أو الصور اللي ترفعها في استوديو التصميم، ومعاينة التصميم.</li><li><b>بيانات الاستخدام:</b> معلومات عامة عن تصفحك للموقع (مثل الصفحات اللي زرتها ونوع الجهاز) عبر أدوات تحليل.</li></ul>
+<h2>2. ليش نجمعها؟</h2><ul><li>للتواصل معك وإرسال عرض السعر وتنفيذ طلبك.</li><li>لتجهيز التصميم وطباعته.</li><li>لتحسين الموقع وقياس أداء إعلاناتنا.</li><li>لحماية الموقع من الرسائل المزعجة والاستخدام الآلي.</li></ul>
+<h2>3. ملفات تعريف الارتباط والأدوات الخارجية</h2><p>نستخدم أدوات من أطراف موثوقة لتشغيل الموقع وتحسينه، وقد تستخدم ملفات تعريف الارتباط (Cookies):</p><ul><li><b>Google Analytics و Google Tag Manager و Google Ads:</b> لقياس الزيارات وأداء الإعلانات.</li><li><b>Cloudflare:</b> لاستضافة الموقع وحمايته (بما فيها أداة Turnstile للتحقق من أنك لست برنامجًا آليًا).</li><li><b>Google Fonts:</b> لعرض الخطوط.</li></ul><p>تقدر تتحكم في ملفات تعريف الارتباط أو تحذفها من إعدادات متصفحك.</p>
+<h2>4. مشاركة البيانات</h2><p>ما نبيع بياناتك ولا نشاركها لأغراض تسويقية. نشاركها فقط مع مزودي الخدمات اللي نحتاجهم لتشغيل الموقع وإرسال الإشعارات، وبالقدر اللازم، أو إذا طلبتها جهة نظامية مختصة.</p>
+<h2>5. حفظ البيانات وحمايتها</h2><ul><li>نحفظ بيانات الطلبات بشكل آمن، ولا يطّلع عليها إلا فريقنا المخوّل.</li><li>نحتفظ بها للمدة اللازمة لخدمتك ومتابعة طلبك، أو حسب ما تتطلبه الأنظمة.</li></ul>
+<h2>6. حقوقك</h2><p>يحق لك تطلب الاطلاع على بياناتك أو تصحيحها أو حذفها، أو سحب موافقتك على استخدامها. تواصل معنا عبر <a href="/contact">صفحة التواصل</a> ونخدمك.</p>
+<h2>7. تحديث السياسة</h2><p>قد نحدّث هذه السياسة من وقت لآخر، وننشر النسخة المحدّثة في هذه الصفحة مع تاريخ التحديث.</p>`},
+};
+export const INFO_PATHS=Object.keys(INFO);
+export async function infoPage(env,key){
+ const pg=INFO[key];if(!pg)return null;const {st}=await load(env);
+ const path='/'+key;
+ const ld={'@context':'https://schema.org','@graph':[{'@type':key==='about'?'AboutPage':key==='contact'?'ContactPage':'WebPage','name':pg.h,'description':pg.d,'url':SITE+path,'inLanguage':'ar'},
+  {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'الرئيسية','item':SITE+'/'},{'@type':'ListItem','position':2,'name':pg.h,'item':SITE+path}]},
+  {...orgRef,'telephone':tel(st.phone),'image':SITE+'/brand/og.jpg','logo':SITE+'/brand/logo-gold.svg','address':{'@type':'PostalAddress','addressCountry':'SA'}}]};
+ const body=`<nav class="crumb"><a href="/">الرئيسية</a> › ${esc(pg.h)}</nav><article class="doc"><h1>${esc(pg.h)}</h1>${pg.b(st)}</article>`;
+ return html(shell({title:pg.t,desc:pg.d,path,img:'/brand/og.jpg',ld,body,st}));
 }
