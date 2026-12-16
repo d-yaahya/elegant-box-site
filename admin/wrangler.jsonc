@@ -3,7 +3,7 @@
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
-  "vars": { "ACCESS_TEAM": "elbox-admin.cloudflareaccess.com", "ACCESS_AUD": "63ca153d97ff46ee49b2176334130aa6c02627a41bd2b33c65985e59ac7aa19a", "SITE_URL": "https://elegant-box-site.d-yaahya.workers.dev" },
+  "vars": { "ACCESS_TEAM": "elbox-admin.cloudflareaccess.com", "ACCESS_AUD": "63ca153d97ff46ee49b2176334130aa6c02627a41bd2b33c65985e59ac7aa19a", "SITE_URL": "https://alolba.com" },
   "d1_databases": [{ "binding": "DB", "database_name": "elbox-db", "database_id": "34ff9d57-8e35-4e5b-acd2-5b6f6d677aa4" }],
   "kv_namespaces": [{ "binding": "MEDIA", "id": "f785c63b7ae5477ebe9e4db14cbd65dc" }],
   "observability": { "enabled": true }

@@ -34,6 +34,8 @@ async function notify(env,lead,id,settings){
 export default{
  async fetch(req,env,ctx){
   const url=new URL(req.url),p=url.pathname;
+  // الدومين الرسمي: أي عنوان ثاني (www أو workers.dev) يتحوّل له
+  if(url.hostname!=='alolba.com'&&url.hostname!=='localhost'&&url.hostname!=='127.0.0.1'&&!p.startsWith('/api/')&&(req.method==='GET'||req.method==='HEAD'))return Response.redirect('https://alolba.com'+p+url.search,301);
   try{
    if(p==='/api/site'&&req.method==='GET'){
     const [pr,rv,st]=await Promise.all([

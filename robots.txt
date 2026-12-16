@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /thanks
 
-Sitemap: https://elegant-box-site.d-yaahya.workers.dev/sitemap.xml
+Sitemap: https://alolba.com/sitemap.xml
