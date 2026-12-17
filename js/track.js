@@ -10,3 +10,6 @@ window.initTracking=function(st){
   if(aw&&/^[\w-]{4,}$/.test(st.adsLabel||''))gtag('event','conversion',{send_to:aw+'/'+st.adsLabel,transaction_id:String(window.__conv)});
   if(ga)gtag('event','generate_lead',{lead_source:window.__convSrc||'form'})}
 };
+
+// ضغطات الاتصال والواتساب: أحداث GA4 تُستورد كإحالات ناجحة في إعلانات Google
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.gtag)return;const h=a.getAttribute('href')||'';const k=/^tel:/i.test(h)?'click_call':/wa\.me|api\.whatsapp\.com/i.test(h)?'click_whatsapp':null;if(k)gtag('event',k,{link_url:h,page_path:location.pathname,transport_type:'beacon'})},true);
